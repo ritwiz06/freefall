@@ -10,6 +10,7 @@ newest frame, held modifiers and confirmed commands.
 from __future__ import annotations
 
 import asyncio
+import math
 import re
 import sys
 import time
@@ -1387,6 +1388,8 @@ class Brain:
         frame: Frame,
         assessment: asyncio.Task | None = None,
         plan: dict | None = None,
+        *,
+        view: Frame | None = None,
     ) -> None:
         """Gate and run one line. `plan` is the `_plan(cmd)` the caller made
         for `assessment`; a fast line checked again gets the same keywords."""
@@ -1447,7 +1450,7 @@ class Brain:
             self.print(f"answer: {len(cmd.args['text'])} chars")
             self.said.append(cmd.args["text"])
         elif cmd.verb == "inspect":
-            await self._inspect(cmd, frame)
+            await self._inspect(cmd, frame, view or frame)
         elif cmd.verb == "done":
             self._done_summary = cmd.args["text"] or "done"
 
@@ -1709,9 +1712,9 @@ class Brain:
                 crop = crop.resize((int(crop.width * scale), int(crop.height * scale)))
             buf = BytesIO()
             crop.convert("RGB").save(buf, "JPEG", quality=80)
-            return Frame(jpeg=buf.getvalue(), width=crop.width, height=crop.height, t=frame.t, label=f"inspect {box}")
+            return Frame(jpeg=buf.getvalue(), width=crop.width, height=crop.height, t=frame.t)
 
-    async def _inspect(self, cmd: Command, frame: Frame) -> None:
+    async def _inspect(self, cmd: Command, frame: Frame, view: Frame) -> None:
         """Crop the region from the newest frame for the next turn, plus AX info."""
         a = cmd.args
         left, top = max(0, a["x"]), max(0, a["y"])
@@ -1720,10 +1723,20 @@ class Brain:
             self.feedback.append("inspect failed: region outside the screenshot")
             return
         box = (left, top, right, bottom)
+        # Report the clipped region in the image the planner saw. Round
+        # outwards so a partially covered view pixel stays in the box.
+        view_box = (
+            left * view.width // frame.width,
+            top * view.height // frame.height,
+            math.ceil(right * view.width / frame.width),
+            math.ceil(bottom * view.height / frame.height),
+        )
         try:
             # Pillow decode/crop/encode on a worker thread: the event loop
             # keeps serving frames and audio while the planner waits.
-            self.extra_images.append(await asyncio.to_thread(self._inspect_crop, frame, box))
+            crop = await asyncio.to_thread(self._inspect_crop, frame, box)
+            crop.label = f"inspect {view_box}"
+            self.extra_images.append(crop)
         except Exception as exc:
             self.feedback.append(f"inspect failed: {exc}")
             return
@@ -1735,7 +1748,7 @@ class Brain:
             except Exception:
                 chain = []
             if chain:
-                self.feedback.append(f"AX at inspect {box} center: " + " < ".join(e.label() for e in chain[:3]))
+                self.feedback.append(f"AX at inspect {view_box} center: " + " < ".join(e.label() for e in chain[:3]))
 
     # -------------------------------------------------------------- app watch
     async def _watch_app_response(self, timing: ActionTiming) -> None:
@@ -1820,7 +1833,7 @@ class Brain:
             )
             feedback.append(
                 f"Use image {len(view_frames)} for screen coordinates. "
-                f"Zooms from the previous turn use pixel bounds (left, top, right, bottom). {zooms}."
+                f"Zoom bounds are pixels of the previous turn's screen image (left, top, right, bottom). {zooms}."
             )
         cursor_px = self._cursor_px(frame)
         if cursor_px is not None and scaled_view:
@@ -2021,7 +2034,7 @@ class Brain:
                 cmd, timing, assessment, plan = item
                 if self._hold is not None:
                     await self._hold.wait()  # an overlapped step_done may still end the task
-                await self._dispatch(cmd, timing, frame, assessment, plan)
+                await self._dispatch(cmd, timing, frame, assessment, plan, view=view)
                 if self.killswitch.stopped or timing.extra.get("skipped"):
                     continue  # the lines left in the queue are skipped as interrupted
                 if cmd.verb in MUTATING and timing.extra.get("verdict") != "deny":

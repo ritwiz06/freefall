@@ -155,6 +155,29 @@ def test_planner_gets_a_downscaled_frame_and_commands_map_back():
     assert brain.ring.newest() is frame and frame.width == 1280  # the captured frame is unchanged
 
 
+@pytest.mark.parametrize(
+    "edge,request_coords,expected_bounds,zoom_size",
+    [
+        (1024, "900 520 96 80", (900, 520, 996, 600), (480, 400)),
+        (1024, "980 600 96 80", (980, 600, 1024, 640), (220, 200)),
+        (0, "900 520 96 80", (900, 520, 996, 600), (384, 320)),
+    ],
+)
+def test_inspect_reports_the_crop_in_the_planner_view(edge, request_coords, expected_bounds, zoom_size):
+    from freefall.act.ax import AXElement
+
+    frame = Frame(jpeg(1280, 800), 1280, 800, 0.0, display=DISPLAY)
+    brain, provider, _ = make_brain([f"inspect {request_coords}\n", 'done "ok"\n'], frame, planner_max_edge=edge)
+    brain.ax_chain = lambda x, y: [AXElement(role="AXButton", title="Test")]
+    asyncio.run(brain.run("Inspect the indicated region"))
+
+    context = provider.seen[1]["messages"][1].content
+    assert f"Image 2 shows inspect {expected_bounds}" in context
+    assert f"AX at inspect {expected_bounds} center" in context
+    zoom = provider.seen[1]["images"][1]
+    assert (zoom.width, zoom.height) == zoom_size
+
+
 def test_planner_max_edge_zero_sends_the_captured_frame():
     frame = Frame(jpeg(1280, 800), 1280, 800, 0.0, display=DISPLAY)
     brain, provider, _ = make_brain('click 640 400\ndone "ok"\n', frame, planner_max_edge=0)
