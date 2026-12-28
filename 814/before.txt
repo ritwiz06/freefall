@@ -1,0 +1,36 @@
+[0/1] Planning build
+Building for debugging...
+[0/9] Write sources
+[1/9] Write swift-version--1AB21518FC5DEDBE.txt
+[3/7] Emitting module FreefallApp
+[4/7] Compiling FreefallApp SettingsView.swift
+[4/9] Write Objects.LinkFileList
+[5/9] Linking FreefallApp
+[6/9] Applying FreefallApp
+[8/10] Emitting module FreefallAppTests
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[8/10] Write Objects.LinkFileList
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+[9/10] Linking FreefallPackageTests
+Build complete! (8.82s)
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test privacyPaneRefreshesPermissionsWhenFreefallBecomesActive() started.
+✘ Test privacyPaneRefreshesPermissionsWhenFreefallBecomesActive() recorded an issue at SettingsPermissionTests.swift:36:5: Expectation failed: (reads → 1) > (beforeGrant → 1)
+↳ Screen Recording and Accessibility rows were not read again
+✘ Test privacyPaneRefreshesPermissionsWhenFreefallBecomesActive() failed after 0.284 seconds with 1 issue.
+✘ Test run with 1 test in 0 suites failed after 0.284 seconds with 1 issue.

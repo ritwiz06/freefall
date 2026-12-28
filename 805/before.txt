@@ -1,0 +1,144 @@
+[0/1] Planning build
+Building for debugging...
+[0/10] Write sources
+[2/10] Write swift-version--1AB21518FC5DEDBE.txt
+[4/10] Compiling FreefallCore BrainLaunch.swift
+[5/10] Emitting module FreefallCore
+[6/12] Compiling FreefallCore Disclosure.swift
+[7/12] Compiling FreefallCore ModelChoice.swift
+[7/20] Write Objects.LinkFileList
+[8/29] Linking freefall-client
+[10/29] Compiling FreefallCoreTests AgentAccountsTests.swift
+[11/29] Compiling FreefallCoreTests LocalModelDefaultTests.swift
+[11/29] Applying freefall-client
+[13/29] Compiling FreefallCoreTests BrainLaunchTests.swift
+[14/29] Compiling FreefallCoreTests ChatGPTPlanTests.swift
+[15/29] Compiling FreefallApp PopoverView.swift
+[16/29] Compiling FreefallCoreTests KeyCheckTests.swift
+[17/29] Compiling FreefallCoreTests FirstWorkingModelTests.swift
+[18/29] Emitting module FreefallCoreTests
+[19/29] Compiling FreefallApp ChatGPTPlanOption.swift
+[20/29] Compiling FreefallApp SettingsView.swift
+[21/29] Compiling FreefallApp OnboardingRender.swift
+[22/36] Compiling FreefallApp AppState+Report.swift
+[23/36] Compiling FreefallApp OnboardingAgentStep.swift
+[24/36] Compiling FreefallApp AppState+FirstModel.swift
+[25/37] Compiling FreefallApp AppState.swift
+[26/39] Emitting module FreefallApp
+[27/39] Compiling FreefallApp SpeechModel.swift
+[28/39] Compiling FreefallApp UpdateController.swift
+[29/39] Compiling FreefallApp main.swift
+[30/39] Compiling FreefallApp OnboardingVoiceStep.swift
+[31/39] Compiling FreefallApp HistoryView.swift
+[32/39] Compiling FreefallApp ShareView.swift
+[33/39] Compiling FreefallApp SelfTest.swift
+[34/39] Compiling FreefallApp Shots.swift
+[35/39] Compiling FreefallApp CommandPanel.swift
+[36/39] Compiling FreefallApp OnboardingView.swift
+[36/41] Write Objects.LinkFileList
+[37/41] Linking FreefallApp
+[38/51] Applying FreefallApp
+[40/64] Compiling FreefallAppTests PopoverLayoutTests.swift
+[41/64] Compiling FreefallAppTests ProviderSwitchConsentTests.swift
+[42/64] Compiling FreefallAppTests ShotsSettingsTests.swift
+[43/64] Compiling FreefallAppTests SpeechModelsTests.swift
+[44/64] Compiling FreefallAppTests DiagnosticReportAppTests.swift
+[45/64] Compiling FreefallAppTests FirstLookTests.swift
+[46/66] Compiling FreefallAppTests OnboardingManualProvidersTests.swift
+[47/66] Compiling FreefallAppTests OnboardingModelChangeTests.swift
+[48/66] Compiling FreefallAppTests LiveRefusedTests.swift
+[49/66] Compiling FreefallAppTests OnboardingAccessibilityTests.swift
+[50/66] Compiling FreefallAppTests LiveEndedTests.swift
+[51/66] Compiling FreefallAppTests LiveReconnectFailureTests.swift
+[52/66] Compiling FreefallAppTests InputReadinessAppTests.swift
+[53/66] Compiling FreefallAppTests ListeningAudioWatchTests.swift
+[54/66] Compiling FreefallAppTests FirstModelAppTests.swift
+[55/66] Compiling FreefallAppTests ForeignBrainTests.swift
+[56/66] Compiling FreefallAppTests BrainReportedRecipientsTests.swift
+[57/66] Compiling FreefallAppTests BrainURLPolicyTests.swift
+[58/66] Compiling FreefallAppTests CommandPanelFitTests.swift
+[59/66] Compiling FreefallAppTests CompanionRecoveryTests.swift
+[60/66] Compiling FreefallAppTests AskFieldFocusTests.swift
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[61/66] Compiling FreefallAppTests AskReturnsFocusTests.swift
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[62/66] Emitting module FreefallAppTests
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[63/66] Compiling FreefallAppTests TaskBookTests.swift
+[64/66] Compiling FreefallAppTests UpdateSettingsTests.swift
+[64/66] Write Objects.LinkFileList
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+[65/66] Linking FreefallPackageTests
+Build complete! (14.37s)
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test anInjectedStoreIsTheOnlyOneTheStateReadsAndWrites() started.
+◇ Test onFirstRunAModelChangeConnectsNothing() started.
+◇ Test restoredLocalModelFieldShowsTheModelTheBrainUses(_:_:) started.
+◇ Test liveNeverAsksForItsVoice() started.
+◇ Test pickingAModelInOnboardingAppliesItToTheRunningBrain() started.
+◇ Test aChangeRestartsTheAppsBrainReconnectsAnOtherOneAndOnFirstRunDoesNothing() started.
+◇ Test demoLineDoesNotPromiseNothingLeavesTheMac() started.
+◇ Test switchingProvidersRestoresTheChosenModelAcrossLaunches() started.
+◇ Test turningOffTheChatGPTPlanStillRestoresALegacyModelSelection() started.
+◇ Test spokenRepliesStayOffEvenForSomeoneWhoTurnedThemOn() started.
+◇ Test case passing 2 arguments saved → "  fixture-vision:4b 
+", expected → "fixture-vision:4b" to restoredLocalModelFieldShowsTheModelTheBrainUses(_:_:) started.
+◇ Test case passing 2 arguments saved → "  	", expected → "qwen3-vl:4b-instruct" to restoredLocalModelFieldShowsTheModelTheBrainUses(_:_:) started.
+◇ Test emptyModelChoicesUseTheSelectedProvidersDefault() started.
+✔ Test aChangeRestartsTheAppsBrainReconnectsAnOtherOneAndOnFirstRunDoesNothing() passed after 0.001 seconds.
+✔ Test demoLineDoesNotPromiseNothingLeavesTheMac() passed after 0.001 seconds.
+✔ Test onFirstRunAModelChangeConnectsNothing() passed after 0.062 seconds.
+✔ Test anInjectedStoreIsTheOnlyOneTheStateReadsAndWrites() passed after 0.066 seconds.
+✔ Test pickingAModelInOnboardingAppliesItToTheRunningBrain() passed after 0.101 seconds.
+✘ Test restoredLocalModelFieldShowsTheModelTheBrainUses(_:_:) recorded an issue with 2 arguments saved → "  fixture-vision:4b 
+", expected → "fixture-vision:4b" at OnboardingModelChangeTests.swift:159:5: Expectation failed: (reopened.model == expected → false) && (reopened.providerSpec == "ollama:\(expected)" → <not evaluated>)
+✘ Test restoredLocalModelFieldShowsTheModelTheBrainUses(_:_:) recorded an issue with 2 arguments saved → "  fixture-vision:4b 
+", expected → "fixture-vision:4b" at OnboardingModelChangeTests.swift:167:5: Expectation failed: (fromPlan.model == expected → false) && (fromPlan.providerSpec == "ollama:\(expected)" → <not evaluated>)
+✔ Test turningOffTheChatGPTPlanStillRestoresALegacyModelSelection() passed after 0.107 seconds.
+✘ Test restoredLocalModelFieldShowsTheModelTheBrainUses(_:_:) recorded an issue with 2 arguments saved → "  	", expected → "qwen3-vl:4b-instruct" at OnboardingModelChangeTests.swift:159:5: Expectation failed: (reopened.model == expected → false) && (reopened.providerSpec == "ollama:\(expected)" → <not evaluated>)
+✘ Test restoredLocalModelFieldShowsTheModelTheBrainUses(_:_:) recorded an issue with 2 arguments saved → "  	", expected → "qwen3-vl:4b-instruct" at OnboardingModelChangeTests.swift:167:5: Expectation failed: (fromPlan.model == expected → false) && (fromPlan.providerSpec == "ollama:\(expected)" → <not evaluated>)
+✘ Test restoredLocalModelFieldShowsTheModelTheBrainUses(_:_:) with 2 test cases failed after 0.109 seconds with 4 issues.
+✔ Test liveNeverAsksForItsVoice() passed after 0.112 seconds.
+✔ Test spokenRepliesStayOffEvenForSomeoneWhoTurnedThemOn() passed after 0.113 seconds.
+✘ Test switchingProvidersRestoresTheChosenModelAcrossLaunches() recorded an issue at OnboardingModelChangeTests.swift:129:5: Expectation failed: (reopened.providerSpec → "ollama:qwen3-vl:4b-instruct") == "ollama:fixture-vision:4b"
+✘ Test switchingProvidersRestoresTheChosenModelAcrossLaunches() recorded an issue at OnboardingModelChangeTests.swift:131:5: Expectation failed: (reopened.providerSpec → "openrouter:anthropic/claude-haiku-5.5") == "openrouter:example/fixture-vision"
+✘ Test switchingProvidersRestoresTheChosenModelAcrossLaunches() failed after 0.115 seconds with 2 issues.
+✔ Test emptyModelChoicesUseTheSelectedProvidersDefault() passed after 0.117 seconds.
+✘ Test run with 11 tests in 0 suites failed after 0.117 seconds with 6 issues.

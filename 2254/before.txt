@@ -1,0 +1,13 @@
+# main's ClientSession.swift and Executor.swift, this PR's test + timing probe
+$ cd app && scripts/test.sh --filter 'reportingStateLeavesTheLaunchForTheNextKey|reportTimingProbe' 2>&1 | grep -E '✔ Test [a-z]|✘ Test|state reports|error:' | cut -c1-200 ; cd ..
+state reports, launchWait=2.0s: 2045.8 ms, 38 lookups | 2025.2 ms, 38 lookups | 2009.0 ms, 38 lookups
+✔ Test reportTimingProbe() passed after 6.199 seconds.
+✘ Test reportingStateLeavesTheLaunchForTheNextKey() recorded an issue at InstantClientTests.swift:210:9: Expectation failed: (lookups → 2) == 1
+✘ Test reportingStateLeavesTheLaunchForTheNextKey() recorded an issue at InstantClientTests.swift:214:9: Expectation failed: (lookups == 2 && e.launchingPath == path → false) && (e.lastPID == nil → <n
+✘ Test reportingStateLeavesTheLaunchForTheNextKey() recorded an issue at InstantClientTests.swift:217:9: Expectation failed: (lookups == 2 && e.launchingPath == path → false) && (e.lastPID == nil → <n
+✘ Test reportingStateLeavesTheLaunchForTheNextKey() recorded an issue at InstantClientTests.swift:219:9: Expectation failed: (lookups == 3 && e.launchingPath == nil → false) && (e.lastPID == 4343 → <n
+✘ Test reportingStateLeavesTheLaunchForTheNextKey() recorded an issue at InstantClientTests.swift:221:9: Expectation failed: (lookups → 4) == 3
+✘ Test reportingStateLeavesTheLaunchForTheNextKey() failed after 6.203 seconds with 5 issues.
+✘ Test run with 2 tests in 1 suite failed after 6.203 seconds with 5 issues.
+[exit 0]
+

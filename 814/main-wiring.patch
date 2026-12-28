@@ -1,0 +1,28 @@
+diff --git a/app/Sources/FreefallApp/SettingsView.swift b/app/Sources/FreefallApp/SettingsView.swift
+index 80e9fdb..1e734a9 100644
+--- a/app/Sources/FreefallApp/SettingsView.swift
++++ b/app/Sources/FreefallApp/SettingsView.swift
+@@ -572,7 +572,7 @@ struct PrivacyPermissionsSection: View {
+ 
+     var body: some View {
+         Section(header: FormHeader("Permissions")) {
+-            let granted = grants ?? read()
++            let granted = read()
+             permissionRow("Screen Recording", granted.screenRecordingWorks) {
+                 PermissionsModel.open("Privacy_ScreenCapture")
+             }
+@@ -590,10 +590,10 @@ struct PrivacyPermissionsSection: View {
+                 Task { await mic.resolve { PermissionsModel.open("Privacy_Microphone") } }
+             }
+             .disabled(mic.requesting)
+-        }
+-        .onAppear { refreshPermissions() }
+-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+-            refreshPermissions()
++            .onAppear { mic.refresh() }
++            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
++                mic.refresh()
++            }
+         }
+     }
+ 

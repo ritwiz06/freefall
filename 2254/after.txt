@@ -1,0 +1,8 @@
+# this PR, same test + timing probe
+$ cd app && scripts/test.sh --filter 'reportingStateLeavesTheLaunchForTheNextKey|reportTimingProbe' 2>&1 | grep -E '✔ Test [a-z]|✘ Test|state reports|error:' | cut -c1-200 ; cd ..
+✔ Test reportingStateLeavesTheLaunchForTheNextKey() passed after 0.294 seconds.
+state reports, launchWait=2.0s: 0.5 ms, 0 lookups | 0.0 ms, 0 lookups | 0.0 ms, 0 lookups
+✔ Test reportTimingProbe() passed after 0.295 seconds.
+✔ Test run with 2 tests in 1 suite passed after 0.295 seconds.
+[exit 0]
+

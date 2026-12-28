@@ -1,0 +1,58 @@
+....................FFF...........                                       [100%]
+=================================== FAILURES ===================================
+_ test_incomplete_spoken_open_asks_for_destination_and_accepts_next_request[at-release] _
+tests/test_ptt_overlay_fits.py:235: in test_incomplete_spoken_open_asks_for_destination_and_accepts_next_request
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_ptt_overlay_fits.py:227: in run
+    s.start.assert_not_awaited()
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2429: in assert_not_awaited
+    raise AssertionError(msg)
+E   AssertionError: Expected mock to not have been awaited. Awaited 1 times.
+_ test_incomplete_spoken_open_asks_for_destination_and_accepts_next_request[during-pause] _
+tests/test_ptt_overlay_fits.py:235: in test_incomplete_spoken_open_asks_for_destination_and_accepts_next_request
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_ptt_overlay_fits.py:227: in run
+    s.start.assert_not_awaited()
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2429: in assert_not_awaited
+    raise AssertionError(msg)
+E   AssertionError: Expected mock to not have been awaited. Awaited 1 times.
+_ test_incomplete_spoken_open_asks_for_destination_and_accepts_next_request[on-device] _
+tests/test_ptt_overlay_fits.py:235: in test_incomplete_spoken_open_asks_for_destination_and_accepts_next_request
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_ptt_overlay_fits.py:227: in run
+    s.start.assert_not_awaited()
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2429: in assert_not_awaited
+    raise AssertionError(msg)
+E   AssertionError: Expected mock to not have been awaited. Awaited 1 times.
+=========================== short test summary info ============================
+FAILED tests/test_ptt_overlay_fits.py::test_incomplete_spoken_open_asks_for_destination_and_accepts_next_request[at-release]
+FAILED tests/test_ptt_overlay_fits.py::test_incomplete_spoken_open_asks_for_destination_and_accepts_next_request[during-pause]
+FAILED tests/test_ptt_overlay_fits.py::test_incomplete_spoken_open_asks_for_destination_and_accepts_next_request[on-device]
+3 failed, 31 passed in 2.47s

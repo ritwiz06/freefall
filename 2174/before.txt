@@ -1,0 +1,133 @@
+[0/1] Planning build
+Building for debugging...
+[0/9] Write sources
+[1/9] Write swift-version--1AB21518FC5DEDBE.txt
+[3/8] Compiling FreefallApp AppState.swift
+[4/8] Compiling FreefallApp PopoverView.swift
+[5/8] Emitting module FreefallApp
+[6/26] Compiling FreefallApp ChatGPTPlanOption.swift
+[7/26] Compiling FreefallApp CommandPanel.swift
+[8/26] Compiling FreefallApp SettingsView.swift
+[9/26] Compiling FreefallApp ShareView.swift
+[10/26] Compiling FreefallApp main.swift
+[11/26] Compiling FreefallApp UpdateController.swift
+[12/26] Compiling FreefallApp Components.swift
+[13/26] Compiling FreefallApp DriveStepView.swift
+[14/26] Compiling FreefallApp OnboardingVoiceStep.swift
+[15/26] Compiling FreefallApp SelfTest.swift
+[16/26] Compiling FreefallApp Shots.swift
+[17/26] Compiling FreefallApp SpeechModel.swift
+[18/26] Compiling FreefallApp HistoryView.swift
+[19/26] Compiling FreefallApp OnboardingAgentStep.swift
+[20/26] Compiling FreefallApp AppState+FirstModel.swift
+[21/26] Compiling FreefallApp AppState+Report.swift
+[22/26] Compiling FreefallApp OnboardingRender.swift
+[23/26] Compiling FreefallApp OnboardingView.swift
+[23/28] Write Objects.LinkFileList
+[24/28] Linking FreefallApp
+[25/28] Applying FreefallApp
+[27/52] Compiling FreefallAppTests FirstLookTests.swift
+[28/52] Compiling FreefallAppTests FirstModelAppTests.swift
+[29/54] Compiling FreefallAppTests ForeignBrainTests.swift
+[30/54] Compiling FreefallAppTests HistoryViewTests.swift
+[31/54] Compiling FreefallAppTests BrainURLPolicyTests.swift
+[32/54] Compiling FreefallAppTests ChatGPTSignInAppTests.swift
+[33/54] Compiling FreefallAppTests LiveRefusedTests.swift
+[34/54] Compiling FreefallAppTests OnboardingAccessibilityTests.swift
+[35/54] Compiling FreefallAppTests DiagnosticReportAppTests.swift
+[36/54] Compiling FreefallAppTests DriveDefaultAppTests.swift
+[37/54] Compiling FreefallAppTests ProviderSwitchConsentTests.swift
+[38/54] Compiling FreefallAppTests ShotsSettingsTests.swift
+[39/54] Compiling FreefallAppTests OnboardingModelChangeTests.swift
+[40/54] Compiling FreefallAppTests PopoverLayoutTests.swift
+[41/54] Compiling FreefallAppTests LiveEndedTests.swift
+[42/54] Compiling FreefallAppTests LiveReconnectFailureTests.swift
+[43/54] Compiling FreefallAppTests CommandPanelFitTests.swift
+[44/54] Compiling FreefallAppTests CompanionRecoveryTests.swift
+[45/54] Compiling FreefallAppTests InputReadinessAppTests.swift
+…/main-1226/app/Tests/FreefallAppTests/InputReadinessAppTests.swift:118:19: error: value of type 'AppState' has no member 'stopAndEdit'
+116 |     TaskBook.update(request, session: state.brainSession, mode: "dry-run", in: &state.tasks)
+117 |     let task = try #require(state.current)
+118 |     #expect(state.stopAndEdit(task))
+    |                   `- error: value of type 'AppState' has no member 'stopAndEdit'
+119 |     #expect(state.session?.stopped == true)
+120 |     #expect(state.draft == request.title && state.pendingText.isEmpty)
+
+…/main-1226/app/Tests/FreefallAppTests/InputReadinessAppTests.swift:172:20: error: value of type 'AppState' has no member 'stopAndEdit'
+170 |     TaskBook.update(request, session: "current", mode: "dry-run", in: &state.tasks)
+171 |     let draft = state.draft
+172 |     #expect(!state.stopAndEdit(task))
+    |                    `- error: value of type 'AppState' has no member 'stopAndEdit'
+173 |     #expect(state.draft == draft && state.pendingText.isEmpty)
+174 |     #expect(state.session?.stopped == false)
+[46/54] Compiling FreefallAppTests ListeningAudioWatchTests.swift
+…/main-1226/app/Tests/FreefallAppTests/InputReadinessAppTests.swift:118:19: error: value of type 'AppState' has no member 'stopAndEdit'
+116 |     TaskBook.update(request, session: state.brainSession, mode: "dry-run", in: &state.tasks)
+117 |     let task = try #require(state.current)
+118 |     #expect(state.stopAndEdit(task))
+    |                   `- error: value of type 'AppState' has no member 'stopAndEdit'
+119 |     #expect(state.session?.stopped == true)
+120 |     #expect(state.draft == request.title && state.pendingText.isEmpty)
+
+…/main-1226/app/Tests/FreefallAppTests/InputReadinessAppTests.swift:172:20: error: value of type 'AppState' has no member 'stopAndEdit'
+170 |     TaskBook.update(request, session: "current", mode: "dry-run", in: &state.tasks)
+171 |     let draft = state.draft
+172 |     #expect(!state.stopAndEdit(task))
+    |                    `- error: value of type 'AppState' has no member 'stopAndEdit'
+173 |     #expect(state.draft == draft && state.pendingText.isEmpty)
+174 |     #expect(state.session?.stopped == false)
+[47/54] Compiling FreefallAppTests AskFieldFocusTests.swift
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[48/54] Compiling FreefallAppTests AskReturnsFocusTests.swift
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[49/54] Compiling FreefallAppTests BrainReportedRecipientsTests.swift
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[50/54] Emitting module FreefallAppTests
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[51/54] Compiling FreefallAppTests TaskBookTests.swift
+[52/54] Compiling FreefallAppTests UpdateSettingsTests.swift
+error: fatalError

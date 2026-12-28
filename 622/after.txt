@@ -1,0 +1,12 @@
+........................................................................ [ 54%]
+...........................................................              [100%]
+131 passed in 1.89s
+✔ Test aSingleWordAppNameCanAlsoBePartOfTheTitle() passed after 0.001 seconds.
+✔ Test stoppedLookupNeverRaisesItsWindow() passed after 0.001 seconds.
+✔ Test titleWordsSurviveWithoutAnAppHint() passed after 0.001 seconds.
+✔ Test eachSpokenWordNeedsItsOwnWordInTheTitle() passed after 0.001 seconds.
+✔ Test applicationHintsAreSeparateFromTitleWords() passed after 0.001 seconds.
+✔ Test ranksTitlesWithoutTakingFocusInDryRun() passed after 0.001 seconds.
+✔ Test modesThatCannotRaiseAWindowRefuseBeforeLookup() passed after 0.001 seconds.
+✔ Test stopDuringFocusVerificationEndsTheWait() passed after 0.023 seconds.
+✔ Test run with 8 tests in 1 suite passed after 0.023 seconds.

@@ -1,0 +1,55 @@
+Building for debugging...
+[0/9] Write sources
+[1/9] Write swift-version--1AB21518FC5DEDBE.txt
+[3/7] Compiling FreefallApp SpeechModel.swift
+[4/7] Emitting module FreefallApp
+[5/15] Compiling FreefallApp OnboardingRender.swift
+[6/15] Compiling FreefallApp SelfTest.swift
+[7/15] Compiling FreefallApp OnboardingAgentStep.swift
+[8/15] Compiling FreefallApp Shots.swift
+[9/15] Compiling FreefallApp main.swift
+[10/15] Compiling FreefallApp SettingsView.swift
+[11/15] Compiling FreefallApp OnboardingVoiceStep.swift
+[12/15] Compiling FreefallApp OnboardingView.swift
+[12/17] Write Objects.LinkFileList
+[13/17] Linking FreefallApp
+[14/17] Applying FreefallApp
+[16/22] Compiling FreefallAppTests OnboardingAccessibilityTests.swift
+[17/22] Compiling FreefallAppTests LiveRefusedTests.swift
+[18/22] Compiling FreefallAppTests SpeechModelsTests.swift
+[19/22] Compiling FreefallAppTests SpeechModelSettingsTests.swift
+[20/22] Emitting module FreefallAppTests
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[20/22] Write Objects.LinkFileList
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+[21/22] Linking FreefallPackageTests
+Build complete! (10.22s)
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SpeechModelsTests started.
+◇ Test installReportsProgressAndHandsBackTheReadyModel() started.
+✔ Test installReportsProgressAndHandsBackTheReadyModel() passed after 0.481 seconds.
+◇ Test aRejectedHashIsShownAndNothingIsSelected() started.
+✔ Test aRejectedHashIsShownAndNothingIsSelected() passed after 0.216 seconds.
+◇ Test cancelStopsTheToolAndTheModelIsMissing() started.
+✔ Test cancelStopsTheToolAndTheModelIsMissing() passed after 0.401 seconds.
+◇ Test readyOutputWaitsForTheHelperToExit() started.
+✔ Test readyOutputWaitsForTheHelperToExit() passed after 0.240 seconds.
+◇ Test cancelBeforeTheFirstProgressLineAllowsAnImmediateRetry() started.
+✔ Test cancelBeforeTheFirstProgressLineAllowsAnImmediateRetry() passed after 1.462 seconds.
+✔ Suite SpeechModelsTests passed after 2.804 seconds.
+✔ Test run with 5 tests in 1 suite passed after 2.804 seconds.

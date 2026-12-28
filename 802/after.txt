@@ -1,0 +1,131 @@
+Building for debugging...
+[0/9] Write sources
+[1/9] Write swift-version--1AB21518FC5DEDBE.txt
+[3/7] Emitting module FreefallApp
+[4/7] Compiling FreefallApp AppState.swift
+[5/24] Compiling FreefallApp ShareView.swift
+[6/24] Compiling FreefallApp SelfTest.swift
+[7/24] Compiling FreefallApp HistoryView.swift
+[8/24] Compiling FreefallApp OnboardingAgentStep.swift
+[9/24] Compiling FreefallApp SpeechModel.swift
+[10/24] Compiling FreefallApp main.swift
+[11/24] Compiling FreefallApp SettingsView.swift
+[12/24] Compiling FreefallApp OnboardingVoiceStep.swift
+[13/24] Compiling FreefallApp PopoverView.swift
+[14/24] Compiling FreefallApp ChatGPTPlanOption.swift
+[15/24] Compiling FreefallApp CommandPanel.swift
+[16/24] Compiling FreefallApp AppState+FirstModel.swift
+[17/24] Compiling FreefallApp AppState+Report.swift
+[18/24] Compiling FreefallApp Shots.swift
+[19/24] Compiling FreefallApp UpdateController.swift
+[20/24] Compiling FreefallApp OnboardingRender.swift
+[21/24] Compiling FreefallApp OnboardingView.swift
+[21/26] Write Objects.LinkFileList
+[22/26] Linking FreefallApp
+[23/49] Applying FreefallApp
+[25/49] Compiling FreefallAppTests AskFieldFocusTests.swift
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[26/49] Compiling FreefallAppTests AskReturnsFocusTests.swift
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[27/49] Emitting module FreefallAppTests
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[28/49] Compiling FreefallAppTests InputReadinessAppTests.swift
+[29/49] Compiling FreefallAppTests ListeningAudioWatchTests.swift
+[30/49] Compiling FreefallAppTests LiveRefusedTests.swift
+[31/49] Compiling FreefallAppTests OnboardingAccessibilityTests.swift
+[32/49] Compiling FreefallAppTests DiagnosticReportAppTests.swift
+[33/49] Compiling FreefallAppTests FirstLookTests.swift
+[34/49] Compiling FreefallAppTests BrainReportedRecipientsTests.swift
+[35/49] Compiling FreefallAppTests BrainURLPolicyTests.swift
+[36/49] Compiling FreefallAppTests ProviderSwitchConsentTests.swift
+[37/49] Compiling FreefallAppTests ShotsSettingsTests.swift
+[38/49] Compiling FreefallAppTests FirstModelAppTests.swift
+[39/49] Compiling FreefallAppTests ForeignBrainTests.swift
+[40/49] Compiling FreefallAppTests CommandPanelFitTests.swift
+[41/49] Compiling FreefallAppTests CompanionRecoveryTests.swift
+[42/49] Compiling FreefallAppTests SpeechModelsTests.swift
+[43/49] Compiling FreefallAppTests TaskBookTests.swift
+[44/49] Compiling FreefallAppTests LiveEndedTests.swift
+[45/49] Compiling FreefallAppTests LiveReconnectFailureTests.swift
+[46/49] Compiling FreefallAppTests OnboardingModelChangeTests.swift
+[47/49] Compiling FreefallAppTests PopoverLayoutTests.swift
+[48/50] Compiling FreefallAppTests UpdateSettingsTests.swift
+[48/50] Write Objects.LinkFileList
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+[49/50] Linking FreefallPackageTests
+Build complete! (15.16s)
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test watchWarnsOnceAfterNoAudioAndRecoversWhenAudioReturns() started.
+◇ Test finishingFirstLookDiscardsTalkBeforeKeyUp() started.
+◇ Test pushToTalkWarnsWhenNoPCMArrivesAndClearsOnRecovery() started.
+◇ Test shortPressStopsWithoutWarningAndLateCallbackIsIgnored() started.
+◇ Test theFirstWarningNeverAnswersAPendingConfirmation() started.
+◇ Test talkingWhileConnectingKeepsTheConnectionAttemptAndTheMicClosed() started.
+◇ Test liveWarnsRecoversAndWarnsAgainOnANewStall() started.
+◇ Test modeChangeThatEndsLiveStopsTheWatch() started.
+◇ Test aNewConnectionDiscardsTheUnfinishedTalk() started.
+◇ Test soundAfterTheOverlayResetShowsListeningAgain() started.
+◇ Test overlayReturnsToIdleAfterPushToTalkAndLive() started.
+◇ Test pushToTalkStaysWarnedThroughTheOverlayResetAndThenStops() started.
+◇ Test liveStaysWarnedThroughTheOverlayResetAndThenStops() started.
+◇ Test failedMicStartDoesNotLeaveTheWatchRunning() started.
+◇ Test aPendingConfirmationIsNeverOverriddenByTheMicState() started.
+◇ Test watchIgnoresAudioAfterStopAndTracksQuietPCMAsAudio() started.
+◇ Test changingModeDiscardsTalkBeforeClosingItsSession() started.
+◇ Test aDroppedSessionCannotFinishAudioOnTheReplacement() started.
+✔ Test watchWarnsOnceAfterNoAudioAndRecoversWhenAudioReturns() passed after 0.001 seconds.
+✔ Test watchIgnoresAudioAfterStopAndTracksQuietPCMAsAudio() passed after 0.001 seconds.
+✔ Test finishingFirstLookDiscardsTalkBeforeKeyUp() passed after 0.079 seconds.
+✔ Test pushToTalkWarnsWhenNoPCMArrivesAndClearsOnRecovery() passed after 0.083 seconds.
+✔ Test modeChangeThatEndsLiveStopsTheWatch() passed after 0.088 seconds.
+✔ Test aNewConnectionDiscardsTheUnfinishedTalk() passed after 0.093 seconds.
+✔ Test talkingWhileConnectingKeepsTheConnectionAttemptAndTheMicClosed() passed after 0.098 seconds.
+✔ Test liveWarnsRecoversAndWarnsAgainOnANewStall() passed after 0.100 seconds.
+✔ Test pushToTalkStaysWarnedThroughTheOverlayResetAndThenStops() passed after 0.103 seconds.
+✔ Test overlayReturnsToIdleAfterPushToTalkAndLive() passed after 0.109 seconds.
+✔ Test theFirstWarningNeverAnswersAPendingConfirmation() passed after 0.112 seconds.
+✔ Test aPendingConfirmationIsNeverOverriddenByTheMicState() passed after 0.114 seconds.
+✔ Test failedMicStartDoesNotLeaveTheWatchRunning() passed after 0.117 seconds.
+✔ Test shortPressStopsWithoutWarningAndLateCallbackIsIgnored() passed after 0.120 seconds.
+✔ Test liveStaysWarnedThroughTheOverlayResetAndThenStops() passed after 0.122 seconds.
+✔ Test soundAfterTheOverlayResetShowsListeningAgain() passed after 0.125 seconds.
+✔ Test changingModeDiscardsTalkBeforeClosingItsSession() passed after 0.127 seconds.
+✔ Test aDroppedSessionCannotFinishAudioOnTheReplacement() passed after 0.134 seconds.
+✔ Test run with 18 tests in 0 suites passed after 0.134 seconds.

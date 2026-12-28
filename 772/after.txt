@@ -1,0 +1,21 @@
+$ sh …/pr-evidence/772/pcm_bench.sh HEAD
+HEAD (68ca7ff):
+bytes 6144000 checksum 816000
+median_ms 1.195041 trials_ms [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+[exit 0]
+
+
+$ cd app && scripts/test.sh --filter 'flushedPCMUsesSignedLittleEndianSamplesAcrossCallbacks|PCM|Chunk' 2>&1 | grep -E '✔ Test [a-zA-Z]|✘ Test|error:' | cut -c1-160 ; cd ..
+✔ Test watchIgnoresAudioAfterStopAndTracksQuietPCMAsAudio() passed after 0.001 seconds.
+✔ Test typeChunksAt20UTF16Units() passed after 0.001 seconds.
+✔ Test flushedPCMUsesSignedLittleEndianSamplesAcrossCallbacks() passed after 0.001 seconds.
+✔ Test privateDriveStopsTypingWhenFocusMovesBetweenChunks() passed after 0.001 seconds.
+✔ Test aTypedChunkWithShortcutFlagsIsNeverPosted() passed after 0.001 seconds.
+✔ Test convertsTo24kMonoPCM16() passed after 0.045 seconds.
+✔ Test pushToTalkWarnsWhenNoPCMArrivesAndClearsOnRecovery() passed after 0.120 seconds.
+✔ Test pushToTalkPCMBecomesA24kMonoBuffer() passed after 0.120 seconds.
+✔ Test cloudVoiceStreamsAndStartsOnTheFirstChunk() passed after 0.198 seconds.
+✔ Test stopEndsTheLineWhileAChunkIsStillPlaying() passed after 0.234 seconds.
+✔ Test run with 10 tests in 4 suites passed after 0.235 seconds.
+[exit 0]
+

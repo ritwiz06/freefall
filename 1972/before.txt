@@ -1,0 +1,20 @@
+.......FF                                                                [100%]
+=================================== FAILURES ===================================
+_ test_whisper_uses_its_own_language_tokens_per_utterance[whisper:small-None] __
+tests/test_canary_language.py:74: in test_whisper_uses_its_own_language_tokens_per_utterance
+    assert [call.kwargs.get("language") for call in calls] == ["fr", None, "mr", None, "haw", cantonese, None]
+E   AssertionError: assert [None, None, ...ne, None, ...] == ['fr', None, ...w', None, ...]
+E     
+E     At index 0 diff: None != 'fr'
+E     Use -v to get more diff
+__ test_whisper_uses_its_own_language_tokens_per_utterance[whisper:turbo-yue] __
+tests/test_canary_language.py:74: in test_whisper_uses_its_own_language_tokens_per_utterance
+    assert [call.kwargs.get("language") for call in calls] == ["fr", None, "mr", None, "haw", cantonese, None]
+E   AssertionError: assert [None, None, ...ne, None, ...] == ['fr', None, ...', 'yue', ...]
+E     
+E     At index 0 diff: None != 'fr'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_canary_language.py::test_whisper_uses_its_own_language_tokens_per_utterance[whisper:small-None]
+FAILED tests/test_canary_language.py::test_whisper_uses_its_own_language_tokens_per_utterance[whisper:turbo-yue]
+2 failed, 7 passed in 0.31s

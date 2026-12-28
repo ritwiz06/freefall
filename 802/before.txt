@@ -1,0 +1,144 @@
+[0/1] Planning build
+Building for debugging...
+[0/9] Write sources
+[1/9] Write swift-version--1AB21518FC5DEDBE.txt
+[3/7] Compiling FreefallApp AppState.swift
+[4/7] Emitting module FreefallApp
+[5/24] Compiling FreefallApp main.swift
+[6/24] Compiling FreefallApp Shots.swift
+[7/24] Compiling FreefallApp SpeechModel.swift
+[8/24] Compiling FreefallApp UpdateController.swift
+[9/24] Compiling FreefallApp SettingsView.swift
+[10/24] Compiling FreefallApp SelfTest.swift
+[11/24] Compiling FreefallApp ChatGPTPlanOption.swift
+[12/24] Compiling FreefallApp CommandPanel.swift
+[13/24] Compiling FreefallApp OnboardingVoiceStep.swift
+[14/24] Compiling FreefallApp PopoverView.swift
+[15/24] Compiling FreefallApp HistoryView.swift
+[16/24] Compiling FreefallApp OnboardingAgentStep.swift
+[17/24] Compiling FreefallApp ShareView.swift
+[18/24] Compiling FreefallApp AppState+FirstModel.swift
+[19/24] Compiling FreefallApp AppState+Report.swift
+[20/24] Compiling FreefallApp OnboardingRender.swift
+[21/24] Compiling FreefallApp OnboardingView.swift
+[21/26] Write Objects.LinkFileList
+[22/26] Linking FreefallApp
+[23/49] Applying FreefallApp
+[25/49] Compiling FreefallAppTests BrainReportedRecipientsTests.swift
+[26/49] Compiling FreefallAppTests BrainURLPolicyTests.swift
+[27/49] Compiling FreefallAppTests SpeechModelsTests.swift
+[28/49] Compiling FreefallAppTests TaskBookTests.swift
+[29/49] Compiling FreefallAppTests OnboardingModelChangeTests.swift
+[30/49] Compiling FreefallAppTests PopoverLayoutTests.swift
+[31/49] Compiling FreefallAppTests ProviderSwitchConsentTests.swift
+[32/49] Compiling FreefallAppTests ShotsSettingsTests.swift
+[33/49] Compiling FreefallAppTests LiveEndedTests.swift
+[34/49] Compiling FreefallAppTests LiveReconnectFailureTests.swift
+[35/49] Compiling FreefallAppTests LiveRefusedTests.swift
+[36/49] Compiling FreefallAppTests OnboardingAccessibilityTests.swift
+[37/50] Compiling FreefallAppTests FirstModelAppTests.swift
+[38/50] Compiling FreefallAppTests ForeignBrainTests.swift
+[39/50] Compiling FreefallAppTests DiagnosticReportAppTests.swift
+[40/50] Compiling FreefallAppTests FirstLookTests.swift
+[41/50] Compiling FreefallAppTests CommandPanelFitTests.swift
+[42/50] Compiling FreefallAppTests CompanionRecoveryTests.swift
+[43/50] Compiling FreefallAppTests InputReadinessAppTests.swift
+[44/50] Compiling FreefallAppTests ListeningAudioWatchTests.swift
+[45/50] Emitting module FreefallAppTests
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[46/50] Compiling FreefallAppTests AskFieldFocusTests.swift
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[47/50] Compiling FreefallAppTests AskReturnsFocusTests.swift
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[48/50] Compiling FreefallAppTests UpdateSettingsTests.swift
+[48/50] Write Objects.LinkFileList
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+[49/50] Linking FreefallPackageTests
+Build complete! (18.86s)
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test watchIgnoresAudioAfterStopAndTracksQuietPCMAsAudio() started.
+◇ Test aDroppedSessionCannotFinishAudioOnTheReplacement() started.
+◇ Test pushToTalkWarnsWhenNoPCMArrivesAndClearsOnRecovery() started.
+◇ Test shortPressStopsWithoutWarningAndLateCallbackIsIgnored() started.
+◇ Test finishingFirstLookDiscardsTalkBeforeKeyUp() started.
+◇ Test modeChangeThatEndsLiveStopsTheWatch() started.
+◇ Test liveWarnsRecoversAndWarnsAgainOnANewStall() started.
+◇ Test watchWarnsOnceAfterNoAudioAndRecoversWhenAudioReturns() started.
+◇ Test overlayReturnsToIdleAfterPushToTalkAndLive() started.
+◇ Test failedMicStartDoesNotLeaveTheWatchRunning() started.
+◇ Test liveStaysWarnedThroughTheOverlayResetAndThenStops() started.
+◇ Test aNewConnectionDiscardsTheUnfinishedTalk() started.
+◇ Test theFirstWarningNeverAnswersAPendingConfirmation() started.
+◇ Test soundAfterTheOverlayResetShowsListeningAgain() started.
+◇ Test pushToTalkStaysWarnedThroughTheOverlayResetAndThenStops() started.
+◇ Test changingModeDiscardsTalkBeforeClosingItsSession() started.
+◇ Test talkingWhileConnectingKeepsTheConnectionAttemptAndTheMicClosed() started.
+◇ Test aPendingConfirmationIsNeverOverriddenByTheMicState() started.
+✔ Test watchIgnoresAudioAfterStopAndTracksQuietPCMAsAudio() passed after 0.001 seconds.
+✔ Test watchWarnsOnceAfterNoAudioAndRecoversWhenAudioReturns() passed after 0.001 seconds.
+✘ Test aDroppedSessionCannotFinishAudioOnTheReplacement() recorded an issue at ListeningAudioWatchTests.swift:427:5: Expectation failed: !((state → FreefallApp.AppState).listening → true → true)
+✘ Test aDroppedSessionCannotFinishAudioOnTheReplacement() recorded an issue at ListeningAudioWatchTests.swift:432:5: Expectation failed: (next.connection.sentEvents == 0 → false) && (next.connection.sentFrames == 0 → <not evaluated>)
+✘ Test aDroppedSessionCannotFinishAudioOnTheReplacement() recorded an issue at ListeningAudioWatchTests.swift:442:5: Expectation failed: (next.connection.sentEvents == 1 → false) && (next.connection.sentFrames == 1 → <not evaluated>)
+✘ Test aDroppedSessionCannotFinishAudioOnTheReplacement() failed after 0.136 seconds with 3 issues.
+✘ Test finishingFirstLookDiscardsTalkBeforeKeyUp() recorded an issue at ListeningAudioWatchTests.swift:459:5: Expectation failed: (!state.listening → false) && (mic.stops == 1 → <not evaluated>)
+✘ Test finishingFirstLookDiscardsTalkBeforeKeyUp() recorded an issue at ListeningAudioWatchTests.swift:466:5: Expectation failed: (state.overlay.model.state → .thinking) != .thinking
+✘ Test finishingFirstLookDiscardsTalkBeforeKeyUp() failed after 0.141 seconds with 2 issues.
+✔ Test failedMicStartDoesNotLeaveTheWatchRunning() passed after 0.145 seconds.
+✔ Test modeChangeThatEndsLiveStopsTheWatch() passed after 0.148 seconds.
+✔ Test liveStaysWarnedThroughTheOverlayResetAndThenStops() passed after 0.152 seconds.
+✔ Test theFirstWarningNeverAnswersAPendingConfirmation() passed after 0.155 seconds.
+✔ Test soundAfterTheOverlayResetShowsListeningAgain() passed after 0.158 seconds.
+✘ Test changingModeDiscardsTalkBeforeClosingItsSession() recorded an issue at ListeningAudioWatchTests.swift:475:5: Expectation failed: (!state.listening → false) && (state.session == nil → <not evaluated>)
+✘ Test changingModeDiscardsTalkBeforeClosingItsSession() recorded an issue at ListeningAudioWatchTests.swift:477:5: Expectation failed: (state.overlay.model.state → .thinking) != .thinking
+✘ Test changingModeDiscardsTalkBeforeClosingItsSession() failed after 0.162 seconds with 2 issues.
+✘ Test aNewConnectionDiscardsTheUnfinishedTalk() recorded an issue at ListeningAudioWatchTests.swift:411:5: Expectation failed: (state.overlay.model.state → .thinking) != .thinking
+✘ Test aNewConnectionDiscardsTheUnfinishedTalk() failed after 0.166 seconds with 1 issue.
+✔ Test pushToTalkStaysWarnedThroughTheOverlayResetAndThenStops() passed after 0.168 seconds.
+✔ Test shortPressStopsWithoutWarningAndLateCallbackIsIgnored() passed after 0.172 seconds.
+✔ Test overlayReturnsToIdleAfterPushToTalkAndLive() passed after 0.183 seconds.
+✔ Test liveWarnsRecoversAndWarnsAgainOnANewStall() passed after 0.186 seconds.
+✔ Test pushToTalkWarnsWhenNoPCMArrivesAndClearsOnRecovery() passed after 0.193 seconds.
+✘ Test talkingWhileConnectingKeepsTheConnectionAttemptAndTheMicClosed() recorded an issue at ListeningAudioWatchTests.swift:392:5: Expectation failed: (connects → 2) == 1
+✘ Test talkingWhileConnectingKeepsTheConnectionAttemptAndTheMicClosed() recorded an issue at ListeningAudioWatchTests.swift:393:5: Expectation failed: (mic.starts → 2) == 0
+✘ Test talkingWhileConnectingKeepsTheConnectionAttemptAndTheMicClosed() recorded an issue at ListeningAudioWatchTests.swift:394:5: Expectation failed: !((state → FreefallApp.AppState).listening → true → true)
+✘ Test talkingWhileConnectingKeepsTheConnectionAttemptAndTheMicClosed() recorded an issue at ListeningAudioWatchTests.swift:396:5: Expectation failed: (state.overlay.model.state → .listening) != .listening
+✘ Test talkingWhileConnectingKeepsTheConnectionAttemptAndTheMicClosed() failed after 0.203 seconds with 4 issues.
+✔ Test aPendingConfirmationIsNeverOverriddenByTheMicState() passed after 0.207 seconds.
+✘ Test run with 18 tests in 0 suites failed after 0.207 seconds with 12 issues.

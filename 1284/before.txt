@@ -1,0 +1,124 @@
+[0/1] Planning build
+Building for debugging...
+[0/10] Write sources
+[2/10] Write swift-version--1AB21518FC5DEDBE.txt
+[4/10] Emitting module FreefallClient
+[5/10] Compiling FreefallClient Theme.swift
+[6/16] Compiling FreefallClient DrawShots.swift
+[7/16] Compiling FreefallClient Overlay.swift
+[8/16] Compiling FreefallClient DemoStage.swift
+[9/16] Compiling FreefallClient DrawLayer.swift
+…/swiftcheck/app/Sources/FreefallClient/UI/DrawLayer.swift:211:26: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+209 |                 .background(GeometryReader { g in
+210 |                     Color.clear.onAppear { onCardFrame(item.id, g.frame(in: .named("draw")).offsetBy(dx: bounds.minX, dy: bounds.minY)) }
+211 |                         .onChange(of: g.size) { _ in onCardFrame(item.id, g.frame(in: .named("draw")).offsetBy(dx: bounds.minX, dy: bounds.minY)) }
+    |                          `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+212 |                 })
+213 |                 .opacity(item.opacity(at: time))
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[10/16] Compiling FreefallClient BuddyViews.swift
+[11/16] Compiling FreefallClient ClientSession.swift
+[11/17] Write Objects.LinkFileList
+[12/30] Linking freefall-client
+[13/30] Applying freefall-client
+[15/30] Compiling FreefallApp HistoryView.swift
+[16/30] Compiling FreefallApp ShortcutRecorder.swift
+[17/30] Compiling FreefallApp Shots.swift
+[18/30] Compiling FreefallApp SettingsView.swift
+[19/30] Compiling FreefallApp ShareView.swift
+[20/30] Compiling FreefallApp SpeechModel.swift
+[21/30] Compiling FreefallApp CommandPanel.swift
+[22/30] Compiling FreefallApp DriveStepView.swift
+[23/30] Compiling FreefallApp Components.swift
+[24/30] Emitting module FreefallApp
+[25/30] Compiling FreefallApp PopoverView.swift
+[26/30] Compiling FreefallApp ChatGPTPlanOption.swift
+[26/32] Write Objects.LinkFileList
+[27/32] Linking FreefallApp
+[28/32] Applying FreefallApp
+[30/34] Emitting module FreefallClientTests
+…/swiftcheck/app/Tests/FreefallClientTests/ScreenTablesTests.swift:13:21: warning: class 'FixtureApp' must restate inherited '@unchecked Sendable' conformance
+ 11 | /// pid -1, so a test built on NSRunningApplication.current failed on the
+ 12 | /// machine, not on the code.
+ 13 | private final class FixtureApp: NSRunningApplication {
+    |                     `- warning: class 'FixtureApp' must restate inherited '@unchecked Sendable' conformance
+ 14 |     static let name = "Fixture App 7f3c"
+ 15 |     override var localizedName: String? { Self.name }
+[31/34] Emitting module FreefallAppTests
+…/swiftcheck/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[32/34] Compiling FreefallAppTests PopoverContrastTests.swift
+[32/34] Write Objects.LinkFileList
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
+[33/34] Linking FreefallPackageTests
+Build complete! (8.18s)
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test popoverSuppliesItsOwnSurfaceOverLightAndDarkDesktops() started.
+◇ Test popoverTextContrastAcrossMacAppearances() started.
+✘ Test popoverSuppliesItsOwnSurfaceOverLightAndDarkDesktops() recorded an issue at PopoverContrastTests.swift:34:17: Expectation failed: (abs(pixel.redComponent - surface.redComponent) → 1.0) < 0.005
+✘ Test popoverSuppliesItsOwnSurfaceOverLightAndDarkDesktops() recorded an issue at PopoverContrastTests.swift:35:17: Expectation failed: (abs(pixel.greenComponent - surface.greenComponent) → 0.9999999403953552) < 0.005
+✘ Test popoverSuppliesItsOwnSurfaceOverLightAndDarkDesktops() recorded an issue at PopoverContrastTests.swift:36:17: Expectation failed: (abs(pixel.blueComponent - surface.blueComponent) → 1.0) < 0.005
+✘ Test popoverSuppliesItsOwnSurfaceOverLightAndDarkDesktops() recorded an issue at PopoverContrastTests.swift:34:17: Expectation failed: (abs(pixel.redComponent - surface.redComponent) → 0.8486138880252838) < 0.005
+✘ Test popoverSuppliesItsOwnSurfaceOverLightAndDarkDesktops() recorded an issue at PopoverContrastTests.swift:35:17: Expectation failed: (abs(pixel.greenComponent - surface.greenComponent) → 0.8366924822330475) < 0.005
+✘ Test popoverSuppliesItsOwnSurfaceOverLightAndDarkDesktops() recorded an issue at PopoverContrastTests.swift:36:17: Expectation failed: (abs(pixel.blueComponent - surface.blueComponent) → 0.801844447851181) < 0.005
+✘ Test popoverSuppliesItsOwnSurfaceOverLightAndDarkDesktops() recorded an issue at PopoverContrastTests.swift:34:17: Expectation failed: (abs(pixel.redComponent - surface.redComponent) → 0.1513861119747162) < 0.005
+✘ Test popoverSuppliesItsOwnSurfaceOverLightAndDarkDesktops() recorded an issue at PopoverContrastTests.swift:35:17: Expectation failed: (abs(pixel.greenComponent - surface.greenComponent) → 0.16330745816230774) < 0.005
+✘ Test popoverSuppliesItsOwnSurfaceOverLightAndDarkDesktops() recorded an issue at PopoverContrastTests.swift:36:17: Expectation failed: (abs(pixel.blueComponent - surface.blueComponent) → 0.19815555214881897) < 0.005
+✘ Test popoverSuppliesItsOwnSurfaceOverLightAndDarkDesktops() failed after 0.157 seconds with 9 issues.
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 3.1601237420461303) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 2.8462482707665875) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.245125201598732) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.9800435289871166) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 3.990529911851019) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 3.458824660578917) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 3.768947402655585) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.047791819411325) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.710598841732422) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 3.422521755478897) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 3.1601237420461303) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 2.8462482707665875) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.245125201598732) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.9800435289871166) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 3.990529911851019) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 3.458824660578917) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 3.768947402655585) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.047791819411325) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.710598841732422) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 3.422521755478897) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 3.1601237420461303) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 2.8462482707665875) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.245125201598732) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.9800435289871166) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 3.990529911851019) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 3.458824660578917) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 3.768947402655585) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.047791819411325) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.710598841732422) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 3.422521755478897) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 3.1601237420461303) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 2.8462482707665875) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.245125201598732) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.9800435289871166) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 3.990529911851019) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 3.458824660578917) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:63:21: Expectation failed: (contrast → 3.768947402655585) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.047791819411325) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 2.710598841732422) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() recorded an issue at PopoverContrastTests.swift:73:17: Expectation failed: (contrast → 3.422521755478897) >= 4.5
+✘ Test popoverTextContrastAcrossMacAppearances() failed after 0.168 seconds with 40 issues.
+✘ Test run with 2 tests in 0 suites failed after 0.168 seconds with 49 issues.

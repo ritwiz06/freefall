@@ -1,0 +1,584 @@
+FFFFFFF..........................F..FFF.FFFFFF......FF.....FF........... [ 94%]
+....                                                                     [100%]
+=================================== FAILURES ===================================
+___________________________ test_streaming_and_audio ___________________________
+tests/test_server.py:120: in test_streaming_and_audio
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:105: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+_______________ test_nack_stops_pending_and_requires_fresh_frame _______________
+tests/test_server.py:140: in test_nack_stops_pending_and_requires_fresh_frame
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:125: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+_________ test_held_modifier_runs_without_confirmation_but_delete_asks _________
+tests/test_server.py:164: in test_held_modifier_runs_without_confirmation_but_delete_asks
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:147: in run
+    async with client("background") as (ws, s):
+               ^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+______________________ test_confirmations_off_never_asks _______________________
+tests/test_server.py:177: in test_confirmations_off_never_asks
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:169: in run
+    async with client("background", confirmations=False) as (ws, s):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+___________________ test_consent_confirmation_and_revocation ___________________
+tests/test_server.py:203: in test_consent_confirmation_and_revocation
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:184: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+________________ test_drive_consent_omitted_from_planner_hints _________________
+tests/test_server.py:215: in test_drive_consent_omitted_from_planner_hints
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:208: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+______________________________ test_stale_replans ______________________________
+tests/test_server.py:233: in test_stale_replans
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:223: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+________________________________ test_sdk_tools ________________________________
+tests/test_server.py:541: in test_sdk_tools
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:523: in run
+    client() as (ws, s),
+    ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+__________________ test_confirmation_approval_and_task_events __________________
+tests/test_server.py:650: in test_confirmation_approval_and_task_events
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:632: in run
+    async with client("background") as (ws, s):
+               ^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+__________________ test_malformed_media_does_not_end_session ___________________
+tests/test_server.py:672: in test_malformed_media_does_not_end_session
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:655: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+_________________________ test_inspect_overlay_and_say _________________________
+tests/test_server.py:686: in test_inspect_overlay_and_say
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:677: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+_ test_missing_speech_key_names_the_configured_vendor[openai:gpt-4o-mini-transcribe-OpenAI] _
+tests/test_server.py:774: in test_missing_speech_key_names_the_configured_vendor
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:765: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+_ test_missing_speech_key_names_the_configured_vendor[groq:whisper-large-v3-turbo-Groq] _
+tests/test_server.py:774: in test_missing_speech_key_names_the_configured_vendor
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:765: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+_ test_missing_speech_key_names_the_configured_vendor[gemini:gemini-3.5-flash-lite-Gemini] _
+tests/test_server.py:774: in test_missing_speech_key_names_the_configured_vendor
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:765: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+__ test_missing_speech_key_names_the_configured_vendor[deepseek:asr-DeepSeek] __
+tests/test_server.py:774: in test_missing_speech_key_names_the_configured_vendor
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:765: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+____________ test_failed_transcription_is_logged_with_keys_scrubbed ____________
+tests/test_server.py:801: in test_failed_transcription_is_logged_with_keys_scrubbed
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:795: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+___________ test_push_to_talk_over_the_cap_says_so_and_sends_nothing ___________
+tests/test_server.py:831: in test_push_to_talk_over_the_cap_says_so_and_sends_nothing
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:818: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+_________ test_live_without_a_key_keeps_the_socket_and_says_which_key __________
+tests/test_server.py:894: in test_live_without_a_key_keeps_the_socket_and_says_which_key
+    off, on = asyncio.run(run())
+              ^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:880: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+_______________ test_serve_disables_keepalive_pings_on_loopback ________________
+tests/test_server.py:45: in until
+    event = json.loads(await ws.recv())
+                       ^^^^^^^^^^^^^^^
+../../../.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
+    return await self.recv_messages.get(decode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
+    frame = await self.frames.get(not self.closed)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: in get
+    await self.get_waiter
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+tests/test_server.py:967: in test_serve_disables_keepalive_pings_on_loopback
+    cmds = asyncio.run(run(directory))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:946: in run
+    await until(ws, "session.created", brain=f"freefall/{__version__}")
+tests/test_server.py:43: in until
+    async with asyncio.timeout(3):
+               ^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py:115: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+___ test_in_session_timeout_emits_timeout_error_and_keeps_session_connected ____
+tests/test_server.py:1056: in test_in_session_timeout_emits_timeout_error_and_keeps_session_connected
+    err, cmds = asyncio.run(run())
+                ^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:1036: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+_____ test_in_session_index_error_emits_bad_event_without_closing_session ______
+tests/test_server.py:1086: in test_in_session_index_error_emits_bad_event_without_closing_session
+    err, cmds = asyncio.run(run())
+                ^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_server.py:1067: in run
+    async with client() as (ws, s):
+               ^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_server.py:75: in client
+    assert created["brain"] == f"freefall/{__version__}"
+E   AssertionError: assert 'freefall/0.2' == 'freefall/0.3.1'
+E     
+E     - freefall/0.3.1
+E     ?            ^^^
+E     + freefall/0.2
+E     ?            ^
+=========================== short test summary info ============================
+FAILED tests/test_server.py::test_streaming_and_audio - AssertionError: asser...
+FAILED tests/test_server.py::test_nack_stops_pending_and_requires_fresh_frame
+FAILED tests/test_server.py::test_held_modifier_runs_without_confirmation_but_delete_asks
+FAILED tests/test_server.py::test_confirmations_off_never_asks - AssertionErr...
+FAILED tests/test_server.py::test_consent_confirmation_and_revocation - Asser...
+FAILED tests/test_server.py::test_drive_consent_omitted_from_planner_hints - ...
+FAILED tests/test_server.py::test_stale_replans - AssertionError: assert 'fre...
+FAILED tests/test_server.py::test_sdk_tools - AssertionError: assert 'freefal...
+FAILED tests/test_server.py::test_confirmation_approval_and_task_events - Ass...
+FAILED tests/test_server.py::test_malformed_media_does_not_end_session - Asse...
+FAILED tests/test_server.py::test_inspect_overlay_and_say - AssertionError: a...
+FAILED tests/test_server.py::test_missing_speech_key_names_the_configured_vendor[openai:gpt-4o-mini-transcribe-OpenAI]
+FAILED tests/test_server.py::test_missing_speech_key_names_the_configured_vendor[groq:whisper-large-v3-turbo-Groq]
+FAILED tests/test_server.py::test_missing_speech_key_names_the_configured_vendor[gemini:gemini-3.5-flash-lite-Gemini]
+FAILED tests/test_server.py::test_missing_speech_key_names_the_configured_vendor[deepseek:asr-DeepSeek]
+FAILED tests/test_server.py::test_failed_transcription_is_logged_with_keys_scrubbed
+FAILED tests/test_server.py::test_push_to_talk_over_the_cap_says_so_and_sends_nothing
+FAILED tests/test_server.py::test_live_without_a_key_keeps_the_socket_and_says_which_key
+FAILED tests/test_server.py::test_serve_disables_keepalive_pings_on_loopback
+FAILED tests/test_server.py::test_in_session_timeout_emits_timeout_error_and_keeps_session_connected
+FAILED tests/test_server.py::test_in_session_index_error_emits_bad_event_without_closing_session
+21 failed, 55 passed in 5.41s

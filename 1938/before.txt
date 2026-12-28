@@ -1,0 +1,230 @@
+[0/1] Planning build
+Building for debugging...
+[0/9] Write sources
+[1/9] Write swift-version--1AB21518FC5DEDBE.txt
+[3/9] Compiling FreefallApp SpeechModel.swift
+[4/16] Compiling FreefallApp OnboardingVoiceStep.swift
+[5/16] Compiling FreefallApp Shots.swift
+[6/16] Compiling FreefallApp main.swift
+[7/16] Compiling FreefallApp SelfTest.swift
+[8/16] Compiling FreefallApp SettingsView.swift
+[9/16] Compiling FreefallApp OnboardingRender.swift
+[10/16] Emitting module FreefallApp
+[11/16] Compiling FreefallApp AppState.swift
+[12/24] Compiling FreefallApp OnboardingAgentStep.swift
+[13/24] Compiling FreefallApp OnboardingView.swift
+[14/24] Compiling FreefallApp CommandPanel.swift
+[15/24] Compiling FreefallApp ChatGPTPlanOption.swift
+[16/24] Compiling FreefallApp UpdateController.swift
+[17/24] Compiling FreefallApp AppState+Report.swift
+[18/24] Compiling FreefallApp HistoryView.swift
+[19/24] Compiling FreefallApp AppState+FirstModel.swift
+[20/24] Compiling FreefallApp PopoverView.swift
+[21/24] Compiling FreefallApp ShareView.swift
+[21/26] Write Objects.LinkFileList
+[22/26] Linking FreefallApp
+[23/26] Applying FreefallApp
+[25/49] Compiling FreefallAppTests FirstModelAppTests.swift
+[26/49] Compiling FreefallAppTests ForeignBrainTests.swift
+[27/51] Compiling FreefallAppTests SpeechModelSettingsTests.swift
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:67:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+ 65 |         let m = try models("echo ready")
+ 66 |         state.speechModel = "whisper:small"
+ 67 |         state.downloadSpeechModel("parakeet:v3", using: m)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+ 68 |         state.speechModel = ""  // the user picks Cloud before the tool finishes
+ 69 |         await wait(m) { m.working == nil }
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:78:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+ 76 |         let m = try models("echo ready")
+ 77 |         state.speechModel = "whisper:small"
+ 78 |         state.downloadSpeechModel("parakeet:v3", using: m)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+ 79 |         state.speechModel = ""
+ 80 |         state.speechModel = "whisper:small"
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:96:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+ 94 |         let installer = try models("echo ready")
+ 95 | 
+ 96 |         state.downloadSpeechModel("parakeet:v3", using: installer)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+ 97 |         state.setLive(true)
+ 98 |         #expect(mic.starts == 1)
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:115:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+113 |         unavailable.tool = { _ in throw CocoaError(.fileNoSuchFile) }
+114 | 
+115 |         state.downloadSpeechModel("whisper:small", using: first)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+116 |         state.downloadSpeechModel("parakeet:v3", using: unavailable)
+117 |         await wait(first) { first.working == nil }
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:116:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+114 | 
+115 |         state.downloadSpeechModel("whisper:small", using: first)
+116 |         state.downloadSpeechModel("parakeet:v3", using: unavailable)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+117 |         await wait(first) { first.working == nil }
+118 | 
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:134:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+132 |         #expect(state.live)
+133 | 
+134 |         state.downloadSpeechModel("parakeet:v3", using: installer)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+135 |         await wait(installer) { installer.working == nil }
+136 | 
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:152:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+150 |         let settings = try models(script)
+151 |         let onboarding = try models(script)
+152 |         state.downloadSpeechModel("whisper:small", using: settings)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+153 |         state.downloadSpeechModel("parakeet:v3", using: onboarding)
+154 |         state.downloadSpeechModel("whisper:turbo", using: onboarding)  // busy
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:153:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+151 |         let onboarding = try models(script)
+152 |         state.downloadSpeechModel("whisper:small", using: settings)
+153 |         state.downloadSpeechModel("parakeet:v3", using: onboarding)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+154 |         state.downloadSpeechModel("whisper:turbo", using: onboarding)  // busy
+155 |         await wait(onboarding) { onboarding.working == nil }
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:154:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+152 |         state.downloadSpeechModel("whisper:small", using: settings)
+153 |         state.downloadSpeechModel("parakeet:v3", using: onboarding)
+154 |         state.downloadSpeechModel("whisper:turbo", using: onboarding)  // busy
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+155 |         await wait(onboarding) { onboarding.working == nil }
+156 |         #expect(onboarding.state("parakeet:v3") == .ready)
+[28/51] Compiling FreefallAppTests SpeechModelsTests.swift
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:67:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+ 65 |         let m = try models("echo ready")
+ 66 |         state.speechModel = "whisper:small"
+ 67 |         state.downloadSpeechModel("parakeet:v3", using: m)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+ 68 |         state.speechModel = ""  // the user picks Cloud before the tool finishes
+ 69 |         await wait(m) { m.working == nil }
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:78:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+ 76 |         let m = try models("echo ready")
+ 77 |         state.speechModel = "whisper:small"
+ 78 |         state.downloadSpeechModel("parakeet:v3", using: m)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+ 79 |         state.speechModel = ""
+ 80 |         state.speechModel = "whisper:small"
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:96:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+ 94 |         let installer = try models("echo ready")
+ 95 | 
+ 96 |         state.downloadSpeechModel("parakeet:v3", using: installer)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+ 97 |         state.setLive(true)
+ 98 |         #expect(mic.starts == 1)
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:115:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+113 |         unavailable.tool = { _ in throw CocoaError(.fileNoSuchFile) }
+114 | 
+115 |         state.downloadSpeechModel("whisper:small", using: first)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+116 |         state.downloadSpeechModel("parakeet:v3", using: unavailable)
+117 |         await wait(first) { first.working == nil }
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:116:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+114 | 
+115 |         state.downloadSpeechModel("whisper:small", using: first)
+116 |         state.downloadSpeechModel("parakeet:v3", using: unavailable)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+117 |         await wait(first) { first.working == nil }
+118 | 
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:134:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+132 |         #expect(state.live)
+133 | 
+134 |         state.downloadSpeechModel("parakeet:v3", using: installer)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+135 |         await wait(installer) { installer.working == nil }
+136 | 
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:152:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+150 |         let settings = try models(script)
+151 |         let onboarding = try models(script)
+152 |         state.downloadSpeechModel("whisper:small", using: settings)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+153 |         state.downloadSpeechModel("parakeet:v3", using: onboarding)
+154 |         state.downloadSpeechModel("whisper:turbo", using: onboarding)  // busy
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:153:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+151 |         let onboarding = try models(script)
+152 |         state.downloadSpeechModel("whisper:small", using: settings)
+153 |         state.downloadSpeechModel("parakeet:v3", using: onboarding)
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+154 |         state.downloadSpeechModel("whisper:turbo", using: onboarding)  // busy
+155 |         await wait(onboarding) { onboarding.working == nil }
+
+…/main-1226/app/Tests/FreefallAppTests/SpeechModelsTests.swift:154:15: error: value of type 'AppState' has no member 'downloadSpeechModel'
+152 |         state.downloadSpeechModel("whisper:small", using: settings)
+153 |         state.downloadSpeechModel("parakeet:v3", using: onboarding)
+154 |         state.downloadSpeechModel("whisper:turbo", using: onboarding)  // busy
+    |               `- error: value of type 'AppState' has no member 'downloadSpeechModel'
+155 |         await wait(onboarding) { onboarding.working == nil }
+156 |         #expect(onboarding.state("parakeet:v3") == .ready)
+[29/51] Compiling FreefallAppTests ProviderSwitchConsentTests.swift
+[30/51] Compiling FreefallAppTests ShotsSettingsTests.swift
+[31/51] Compiling FreefallAppTests DiagnosticReportAppTests.swift
+[32/51] Compiling FreefallAppTests FirstLookTests.swift
+[33/51] Emitting module FreefallAppTests
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[34/51] Compiling FreefallAppTests OnboardingModelChangeTests.swift
+[35/51] Compiling FreefallAppTests PopoverLayoutTests.swift
+[36/51] Compiling FreefallAppTests InputReadinessAppTests.swift
+[37/51] Compiling FreefallAppTests ListeningAudioWatchTests.swift
+[38/51] Compiling FreefallAppTests LiveEndedTests.swift
+[39/51] Compiling FreefallAppTests LiveReconnectFailureTests.swift
+[40/51] Compiling FreefallAppTests BrainReportedRecipientsTests.swift
+[41/51] Compiling FreefallAppTests BrainURLPolicyTests.swift
+[42/51] Compiling FreefallAppTests CommandPanelFitTests.swift
+[43/51] Compiling FreefallAppTests CompanionRecoveryTests.swift
+[44/51] Compiling FreefallAppTests LiveRefusedTests.swift
+[45/51] Compiling FreefallAppTests OnboardingAccessibilityTests.swift
+[46/51] Compiling FreefallAppTests AskFieldFocusTests.swift
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[47/51] Compiling FreefallAppTests AskReturnsFocusTests.swift
+…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 16 | @Suite(.serialized) struct AskReturnsFocusTests {
+ 17 |     static let freefall: pid_t = 900
+ 18 |     static let safari: pid_t = 501
+    |                `- note: static property declared here
+ 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
+ 20 | 
+ 21 |     final class Probe {
+ 22 |         var front: pid_t? = AskReturnsFocusTests.safari
+    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |         var activated: [pid_t] = []
+ 24 |         var closed = 0
+[48/51] Compiling FreefallAppTests TaskBookTests.swift
+[49/51] Compiling FreefallAppTests UpdateSettingsTests.swift
+error: fatalError

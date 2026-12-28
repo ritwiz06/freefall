@@ -1,0 +1,26 @@
+diff --git a/app/Sources/FreefallApp/AppState.swift b/app/Sources/FreefallApp/AppState.swift
+index c4fe966..6dbb457 100644
+--- a/app/Sources/FreefallApp/AppState.swift
++++ b/app/Sources/FreefallApp/AppState.swift
+@@ -41,7 +41,7 @@ struct TaskRecord: Identifiable, Codable, Equatable {
+         switch state {
+         case "active": return (.active, "In progress")
+         case "queued": return (.todo, "Queued")
+-        case "done": return needsInput == true ? (.waiting, "Needs input") : (.done, "Completed")
++        case "done": return (.done, "Completed")
+         case "stopped": return (.failed, "Stopped")
+         case "interrupted": return (.failed, "Interrupted")
+         default: return (.todo, "Unknown status")
+diff --git a/app/Sources/FreefallClient/ClientSession.swift b/app/Sources/FreefallClient/ClientSession.swift
+index 0d2d3c6..7cd4004 100644
+--- a/app/Sources/FreefallClient/ClientSession.swift
++++ b/app/Sources/FreefallClient/ClientSession.swift
+@@ -1269,7 +1269,7 @@ public final class ClientSession {
+             }
+         case EventType.taskUpdated:
+             if let t = try? env.payload(TaskUpdated.self) {
+-                if t.state == "done", !t.needsInput, overlay?.model.state != .error { overlay?.model.set(state: .done) }
++                if t.state == "done", overlay?.model.state != .error { overlay?.model.set(state: .done) }
+                 events.task(t)
+             }
+         case EventType.axQuery:

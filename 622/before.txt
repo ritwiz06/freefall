@@ -1,0 +1,175 @@
+.........................................FF.FF.......FF.............FFFF [ 54%]
+FFFFFFFFFF...F..........F..................................              [100%]
+=================================== FAILURES ===================================
+_________ test_grammar_matches[Open Google Chrome again.-open-extra41] _________
+tests/test_instant.py:93: in test_grammar_matches
+    assert getattr(m, k) == v
+E   AssertionError: assert 'Google Chrome again' == 'Google Chrome'
+E     
+E     - Google Chrome
+E     + Google Chrome again
+E     ?              ++++++
+_ test_grammar_matches[Open the Downloads folder again, please.-open-extra42] __
+tests/test_instant.py:93: in test_grammar_matches
+    assert getattr(m, k) == v
+E   AssertionError: assert 'Downloads folder again' == 'Downloads'
+E     
+E     - Downloads
+E     + Downloads folder again
+_____________ test_grammar_matches[open "Try Again"-open-extra44] ______________
+tests/test_instant.py:91: in test_grammar_matches
+    assert m is not None and m.kind == kind
+E   assert (None is not None)
+_______________ test_grammar_matches[Open VS Code.-open-extra45] _______________
+tests/test_instant.py:93: in test_grammar_matches
+    assert getattr(m, k) == v
+E   AssertionError: assert 'VS Code' == 'Visual Studio Code'
+E     
+E     - Visual Studio Code
+E     + VS Code
+____ test_everything_else_goes_to_the_model[open the browser window again] _____
+tests/test_instant.py:119: in test_everything_else_goes_to_the_model
+    assert instant.match(text) is None
+E   AssertionError: assert Intent(kind='open', text='browser window again', keys=(), dx=0, dy=0, button='left', count=1, scale=1.0, pages=0.0, switch=False, element=0) is None
+E    +  where Intent(kind='open', text='browser window again', keys=(), dx=0, dy=0, button='left', count=1, scale=1.0, pages=0.0, switch=False, element=0) = <function match at 0x10b187ba0>('open the browser window again')
+E    +    where <function match at 0x10b187ba0> = instant.match
+_____ test_everything_else_goes_to_the_model[open sample project VS Code] ______
+tests/test_instant.py:119: in test_everything_else_goes_to_the_model
+    assert instant.match(text) is None
+E   AssertionError: assert Intent(kind='open', text='sample project VS Code', keys=(), dx=0, dy=0, button='left', count=1, scale=1.0, pages=0.0, switch=False, element=0) is None
+E    +  where Intent(kind='open', text='sample project VS Code', keys=(), dx=0, dy=0, button='left', count=1, scale=1.0, pages=0.0, switch=False, element=0) = <function match at 0x10b187ba0>('open sample project VS Code')
+E    +    where <function match at 0x10b187ba0> = instant.match
+_ test_window_focus_requires_client_capability[Switch to the summer notes window.-summer notes] _
+tests/test_instant.py:135: in test_window_focus_requires_client_capability
+    assert instant.match(text, window_focus=False) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+_ test_window_focus_requires_client_capability[Open my demo project VS Code window-demo project VS Code] _
+tests/test_instant.py:135: in test_window_focus_requires_client_capability
+    assert instant.match(text, window_focus=False) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+_ test_window_focus_requires_client_capability[open demo project VS Code-demo project VS Code] _
+tests/test_instant.py:135: in test_window_focus_requires_client_capability
+    assert instant.match(text, window_focus=False) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+_ test_window_focus_requires_client_capability[Focus the window named Summer Notes in Preview-Summer Notes in Preview] _
+tests/test_instant.py:135: in test_window_focus_requires_client_capability
+    assert instant.match(text, window_focus=False) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+_ test_window_focus_requires_client_capability[Open the Summer Notes window in Preview-Summer Notes [in] Preview] _
+tests/test_instant.py:135: in test_window_focus_requires_client_capability
+    assert instant.match(text, window_focus=False) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+_ test_window_focus_requires_client_capability[Switch to the Work in Progress window-Work in Progress] _
+tests/test_instant.py:135: in test_window_focus_requires_client_capability
+    assert instant.match(text, window_focus=False) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+_ test_window_focus_requires_client_capability[Switch to the Work in Progress window in Preview-Work in Progress [in] Preview] _
+tests/test_instant.py:135: in test_window_focus_requires_client_capability
+    assert instant.match(text, window_focus=False) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+__ test_window_lookup_does_not_swallow_other_tasks[open a new browser window] __
+tests/test_instant.py:151: in test_window_lookup_does_not_swallow_other_tasks
+    assert instant.match(text, window_focus=True) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+_ test_window_lookup_does_not_swallow_other_tasks[open Summer and send the window] _
+tests/test_instant.py:151: in test_window_lookup_does_not_swallow_other_tasks
+    assert instant.match(text, window_focus=True) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+______ test_window_lookup_does_not_swallow_other_tasks[open a new window] ______
+tests/test_instant.py:151: in test_window_lookup_does_not_swallow_other_tasks
+    assert instant.match(text, window_focus=True) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+_ test_window_lookup_does_not_swallow_other_tasks[open Summer [in] Preview window] _
+tests/test_instant.py:151: in test_window_lookup_does_not_swallow_other_tasks
+    assert instant.match(text, window_focus=True) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+_ test_window_lookup_does_not_swallow_other_tasks[open Summer window in Preview [in] Notes] _
+tests/test_instant.py:151: in test_window_lookup_does_not_swallow_other_tasks
+    assert instant.match(text, window_focus=True) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+_ test_window_lookup_does_not_swallow_other_tasks[open Summer window in Preview then quit] _
+tests/test_instant.py:151: in test_window_lookup_does_not_swallow_other_tasks
+    assert instant.match(text, window_focus=True) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+______________ test_window_focus_respects_browser_shortcut_scope _______________
+tests/test_instant.py:155: in test_window_focus_respects_browser_shortcut_scope
+    assert instant.match("open a new tab", window_focus=True, app="Safari", platform="macos") == instant.Intent(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+_____________ test_padded_requests_match_or_fall_through_promptly ______________
+tests/test_instant.py:184: in test_padded_requests_match_or_fall_through_promptly
+    assert instant.match(f"open Downloads{gap}folder", window_focus=True) == instant.Intent(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: match() got an unexpected keyword argument 'window_focus'
+________ test_ambiguous_window_asks_for_clarification_without_planning _________
+tests/test_instant.py:306: in until
+    event = json.loads(await ws.recv())
+                       ^^^^^^^^^^^^^^^
+../../../.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
+    return await self.recv_messages.get(decode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
+    frame = await self.frames.get(not self.closed)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: in get
+    await self.get_waiter
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+tests/test_instant.py:505: in test_ambiguous_window_asks_for_clarification_without_planning
+    asyncio.run(run())
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_instant.py:494: in run
+    command = (await until(ws, "computer.commands"))["cmds"][0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_instant.py:304: in until
+    async with asyncio.timeout(3):
+               ^^^^^^^^^^^^^^^^^^
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py:115: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+=========================== short test summary info ============================
+FAILED tests/test_instant.py::test_grammar_matches[Open Google Chrome again.-open-extra41]
+FAILED tests/test_instant.py::test_grammar_matches[Open the Downloads folder again, please.-open-extra42]
+FAILED tests/test_instant.py::test_grammar_matches[open "Try Again"-open-extra44]
+FAILED tests/test_instant.py::test_grammar_matches[Open VS Code.-open-extra45]
+FAILED tests/test_instant.py::test_everything_else_goes_to_the_model[open the browser window again]
+FAILED tests/test_instant.py::test_everything_else_goes_to_the_model[open sample project VS Code]
+FAILED tests/test_instant.py::test_window_focus_requires_client_capability[Switch to the summer notes window.-summer notes]
+FAILED tests/test_instant.py::test_window_focus_requires_client_capability[Open my demo project VS Code window-demo project VS Code]
+FAILED tests/test_instant.py::test_window_focus_requires_client_capability[open demo project VS Code-demo project VS Code]
+FAILED tests/test_instant.py::test_window_focus_requires_client_capability[Focus the window named Summer Notes in Preview-Summer Notes in Preview]
+FAILED tests/test_instant.py::test_window_focus_requires_client_capability[Open the Summer Notes window in Preview-Summer Notes [in] Preview]
+FAILED tests/test_instant.py::test_window_focus_requires_client_capability[Switch to the Work in Progress window-Work in Progress]
+FAILED tests/test_instant.py::test_window_focus_requires_client_capability[Switch to the Work in Progress window in Preview-Work in Progress [in] Preview]
+FAILED tests/test_instant.py::test_window_lookup_does_not_swallow_other_tasks[open a new browser window]
+FAILED tests/test_instant.py::test_window_lookup_does_not_swallow_other_tasks[open Summer and send the window]
+FAILED tests/test_instant.py::test_window_lookup_does_not_swallow_other_tasks[open a new window]
+FAILED tests/test_instant.py::test_window_lookup_does_not_swallow_other_tasks[open Summer [in] Preview window]
+FAILED tests/test_instant.py::test_window_lookup_does_not_swallow_other_tasks[open Summer window in Preview [in] Notes]
+FAILED tests/test_instant.py::test_window_lookup_does_not_swallow_other_tasks[open Summer window in Preview then quit]
+FAILED tests/test_instant.py::test_window_focus_respects_browser_shortcut_scope
+FAILED tests/test_instant.py::test_padded_requests_match_or_fall_through_promptly
+FAILED tests/test_instant.py::test_ambiguous_window_asks_for_clarification_without_planning
+22 failed, 109 passed in 5.08s
