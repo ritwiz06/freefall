@@ -1,49 +1,36 @@
-## Swift
+## Swift (on fa158a3, v0.6.0)
 Building for debugging...
 [0/10] Write sources
 [2/10] Write swift-version--1AB21518FC5DEDBE.txt
-[4/10] Compiling FreefallClient ClientSession.swift
-[5/10] Emitting module FreefallClient
-[5/13] Write Objects.LinkFileList
-[6/15] Linking freefall-client
-[7/15] Applying freefall-client
-[9/15] Compiling FreefallApp AppState.swift
-[10/15] Emitting module FreefallApp
-[10/15] Write Objects.LinkFileList
+[4/10] Emitting module FreefallClient
+[5/10] Compiling FreefallClient ClientSession.swift
+[5/12] Write Objects.LinkFileList
+[6/14] Linking freefall-client
+[7/14] Applying freefall-client
+[9/14] Emitting module FreefallApp
+[10/14] Compiling FreefallApp AppState.swift
+[10/14] Write Objects.LinkFileList
 [11/15] Linking FreefallApp
 [12/15] Applying FreefallApp
-[14/16] Emitting module FreefallAppTests
-…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
- 16 | @Suite(.serialized) struct AskReturnsFocusTests {
- 17 |     static let freefall: pid_t = 900
- 18 |     static let safari: pid_t = 501
-    |                `- note: static property declared here
- 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
- 20 | 
- 21 |     final class Probe {
- 22 |         var front: pid_t? = AskReturnsFocusTests.safari
-    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
- 23 |         var activated: [pid_t] = []
- 24 |         var closed = 0
-[14/16] Write Objects.LinkFileList
+[13/15] Write Objects.LinkFileList
 ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
 ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
 ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
-[15/16] Linking FreefallPackageTests
-Build complete! (9.86s)
+[14/15] Linking FreefallPackageTests
+Build complete! (6.25s)
 ◇ Test run started.
 ↳ Testing Library Version: 1902
 ↳ Target Platform: arm64e-apple-macos14.0
 ◇ Suite ClientTests started.
-◇ Test olderHistoryStillLoadsAsCompleted() started.
 ◇ Test aQuestionSurvivesHistoryAndClearsOnResolution() started.
+◇ Test olderHistoryStillLoadsAsCompleted() started.
 ◇ Test aQuestionDoesNotCelebrateCompletion() started.
 ✔ Test olderHistoryStillLoadsAsCompleted() passed after 0.001 seconds.
 ✔ Test aQuestionSurvivesHistoryAndClearsOnResolution() passed after 0.001 seconds.
-✔ Test aQuestionDoesNotCelebrateCompletion() passed after 0.090 seconds.
-✔ Suite ClientTests passed after 0.090 seconds.
-✔ Test run with 3 tests in 1 suite passed after 0.090 seconds.
+✔ Test aQuestionDoesNotCelebrateCompletion() passed after 0.025 seconds.
+✔ Suite ClientTests passed after 0.025 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.026 seconds.
 
 ## Python
-................                                                         [100%]
-16 passed in 0.47s
+........................                                                 [100%]
+24 passed in 0.27s

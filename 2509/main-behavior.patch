@@ -1,8 +1,8 @@
 diff --git a/app/Sources/FreefallApp/AppState.swift b/app/Sources/FreefallApp/AppState.swift
-index c4fe966..6dbb457 100644
+index eac4324..9afdd35 100644
 --- a/app/Sources/FreefallApp/AppState.swift
 +++ b/app/Sources/FreefallApp/AppState.swift
-@@ -41,7 +41,7 @@ struct TaskRecord: Identifiable, Codable, Equatable {
+@@ -45,7 +45,7 @@ struct TaskRecord: Identifiable, Codable, Equatable {
          switch state {
          case "active": return (.active, "In progress")
          case "queued": return (.todo, "Queued")
@@ -12,15 +12,15 @@ index c4fe966..6dbb457 100644
          case "interrupted": return (.failed, "Interrupted")
          default: return (.todo, "Unknown status")
 diff --git a/app/Sources/FreefallClient/ClientSession.swift b/app/Sources/FreefallClient/ClientSession.swift
-index 0d2d3c6..7cd4004 100644
+index 28c2f04..15844ac 100644
 --- a/app/Sources/FreefallClient/ClientSession.swift
 +++ b/app/Sources/FreefallClient/ClientSession.swift
-@@ -1269,7 +1269,7 @@ public final class ClientSession {
-             }
-         case EventType.taskUpdated:
-             if let t = try? env.payload(TaskUpdated.self) {
+@@ -2173,7 +2173,7 @@ public final class ClientSession {
+                 let next = Self.linkBrowserOwner(tracked: openedForTask, id: t.task_id, state: t.state)
+                 openedForTask = next.owner
+                 if next.forget { work.async { [executor] in executor.openedApp = nil } }
 -                if t.state == "done", !t.needsInput, overlay?.model.state != .error { overlay?.model.set(state: .done) }
 +                if t.state == "done", overlay?.model.state != .error { overlay?.model.set(state: .done) }
+                 noteTask(t)
                  events.task(t)
              }
-         case EventType.axQuery:

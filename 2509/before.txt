@@ -1,56 +1,44 @@
-## Swift, with main-behavior.patch
+## Swift, with main-behavior.patch (on fa158a3, v0.6.0)
+[0/1] Planning build
 Building for debugging...
 [0/10] Write sources
 [2/10] Write swift-version--1AB21518FC5DEDBE.txt
 [4/10] Emitting module FreefallClient
 [5/10] Compiling FreefallClient ClientSession.swift
-[5/13] Write Objects.LinkFileList
-[6/15] Linking freefall-client
-[7/15] Applying freefall-client
-[9/15] Emitting module FreefallApp
-[10/15] Compiling FreefallApp AppState.swift
-[10/15] Write Objects.LinkFileList
-[11/15] Linking FreefallApp
-[12/15] Applying FreefallApp
-[14/16] Emitting module FreefallAppTests
-…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
- 16 | @Suite(.serialized) struct AskReturnsFocusTests {
- 17 |     static let freefall: pid_t = 900
- 18 |     static let safari: pid_t = 501
-    |                `- note: static property declared here
- 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
- 20 | 
- 21 |     final class Probe {
- 22 |         var front: pid_t? = AskReturnsFocusTests.safari
-    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
- 23 |         var activated: [pid_t] = []
- 24 |         var closed = 0
-[14/16] Write Objects.LinkFileList
+[5/12] Write Objects.LinkFileList
+[6/14] Linking freefall-client
+[7/14] Applying freefall-client
+[9/14] Emitting module FreefallApp
+[10/14] Compiling FreefallApp AppState.swift
+[10/14] Write Objects.LinkFileList
+[11/14] Linking FreefallApp
+[12/14] Applying FreefallApp
+[13/15] Write Objects.LinkFileList
 ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
 ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
 ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
-[15/16] Linking FreefallPackageTests
-Build complete! (14.24s)
+[14/15] Linking FreefallPackageTests
+Build complete! (7.17s)
 ◇ Test run started.
 ↳ Testing Library Version: 1902
 ↳ Target Platform: arm64e-apple-macos14.0
 ◇ Suite ClientTests started.
-◇ Test aQuestionSurvivesHistoryAndClearsOnResolution() started.
 ◇ Test olderHistoryStillLoadsAsCompleted() started.
+◇ Test aQuestionSurvivesHistoryAndClearsOnResolution() started.
 ◇ Test aQuestionDoesNotCelebrateCompletion() started.
 ✔ Test olderHistoryStillLoadsAsCompleted() passed after 0.001 seconds.
-✘ Test aQuestionSurvivesHistoryAndClearsOnResolution() recorded an issue at TaskBookTests.swift:163:5: Expectation failed: (tasks[0].historyStatus.glyph == .waiting → false) && (tasks[0].notes.last == "Which folder?" → <not evaluated>)
-✘ Test aQuestionSurvivesHistoryAndClearsOnResolution() recorded an issue at TaskBookTests.swift:164:5: Expectation failed: (tasks[0].historyStatus.label → "Completed") == "Needs input"
-✘ Test aQuestionSurvivesHistoryAndClearsOnResolution() recorded an issue at TaskBookTests.swift:173:5: Expectation failed: (tasks[0].historyStatus.glyph → .done) == .waiting
-✘ Test aQuestionSurvivesHistoryAndClearsOnResolution() failed after 0.002 seconds with 3 issues.
+✘ Test aQuestionSurvivesHistoryAndClearsOnResolution() recorded an issue at TaskBookTests.swift:529:5: Expectation failed: (tasks[0].historyStatus.glyph == .waiting → false) && (tasks[0].notes.last == "Which folder?" → <not evaluated>)
+✘ Test aQuestionSurvivesHistoryAndClearsOnResolution() recorded an issue at TaskBookTests.swift:530:5: Expectation failed: (tasks[0].historyStatus.label → "Completed") == "Needs input"
+✘ Test aQuestionSurvivesHistoryAndClearsOnResolution() recorded an issue at TaskBookTests.swift:539:5: Expectation failed: (tasks[0].historyStatus.glyph → .done) == .waiting
+✘ Test aQuestionSurvivesHistoryAndClearsOnResolution() failed after 0.001 seconds with 3 issues.
 ✘ Test aQuestionDoesNotCelebrateCompletion() recorded an issue at ClientTests.swift:20:9: Expectation failed: (overlay.model.state → .done) != .done
-✘ Test aQuestionDoesNotCelebrateCompletion() failed after 0.061 seconds with 1 issue.
-✘ Suite ClientTests failed after 0.062 seconds with 1 issue.
+✘ Test aQuestionDoesNotCelebrateCompletion() failed after 0.032 seconds with 1 issue.
+✘ Suite ClientTests failed after 0.032 seconds with 1 issue.
 ↳ /// Everything here is offline: no screen capture, no microphone, no posted events.
-✘ Test run with 3 tests in 1 suite failed after 0.062 seconds with 4 issues.
+✘ Test run with 3 tests in 1 suite failed after 0.032 seconds with 4 issues.
 
 ## Python, with main's session.py and dispatch.py
-.......F.FF.....                                                         [100%]
+.......F.FF.............                                                 [100%]
 =================================== FAILURES ===================================
 ___ test_app_can_distinguish_a_question_and_its_resolution[task.finish-True] ___
 
@@ -109,7 +97,7 @@ tests/test_mcp_task_outcome.py:46: in run
     await body(session)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-session = <freefall.server.session.Session object at 0x10b44c8f0>
+session = <freefall.server.session.Session object at 0x109c964e0>
 
     async def body(session):
         session.ws = object()  # publish to the mock emitter
@@ -132,6 +120,9 @@ session = <freefall.server.session.Session object at 0x10b44c8f0>
 E           KeyError: 'outcome'
 
 tests/test_mcp_task_outcome.py:118: KeyError
+----------------------------- Captured stderr call -----------------------------
+task 1 active origin=model
+task 1 done origin=model
 __ test_app_can_distinguish_a_question_and_its_resolution[task.dismiss-True] ___
 
 opt_in = True, event = 'task.dismiss'
@@ -189,7 +180,7 @@ tests/test_mcp_task_outcome.py:46: in run
     await body(session)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-session = <freefall.server.session.Session object at 0x10b45bd40>
+session = <freefall.server.session.Session object at 0x109ca54f0>
 
     async def body(session):
         session.ws = object()  # publish to the mock emitter
@@ -212,6 +203,9 @@ session = <freefall.server.session.Session object at 0x10b45bd40>
 E           KeyError: 'outcome'
 
 tests/test_mcp_task_outcome.py:118: KeyError
+----------------------------- Captured stderr call -----------------------------
+task 1 active origin=model
+task 1 done origin=model
 _ test_planner_finishing_a_question_publishes_the_outcome_even_without_a_new_note _
 
     def test_planner_finishing_a_question_publishes_the_outcome_even_without_a_new_note():
@@ -253,37 +247,30 @@ tests/test_mcp_task_outcome.py:50: in with_session
            ^^^^^^^^^^^^^^^
 tests/test_mcp_task_outcome.py:46: in run
     await body(session)
+tests/test_mcp_task_outcome.py:156: in body
+    session.emit.assert_awaited_once_with("task.updated", **status)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-session = <freefall.server.session.Session object at 0x10b44be90>
+self = <AsyncMock id='4459132352'>, args = ('task.updated',)
+kwargs = {'task_id': 1, 'title': 'Prepare a draft', 'state': 'done', 'notes': ['Which folder?'], ...}
 
-    async def body(session):
-        session.ws = object()
-        session.capabilities.add("task.outcome")
-        task = session.tasks.add("Prepare a draft", activate=True)
-        session.current = task.id
-        await finish(session, task, "asked", "Which folder?")
-        session.emit.reset_mock()
-    
-        brain = session.brain(provider="fake", decider="fake", planning=True)
-        brain._task_cmd(parse_line(f"task done {task.id + 1}"))  # unknown id
-        await session.publish_tasks()
-        session.emit.assert_not_awaited()
-        assert (await session.call("task_status", id=task.id))["outcome"] == "needs_input"
-    
-        brain._task_cmd(parse_line(f"task done {task.id}"))
-        await session.publish_tasks()
-        await session.publish_tasks()
-        status = await session.call("task_status", id=task.id)
->       assert status["outcome"] == "completed" and status["notes"] == ["Which folder?"]
-E       AssertionError: assert ('needs_input' == 'completed'
-E         
-E         - completed
-E         + needs_input)
+    def assert_awaited_once_with(self, /, *args, **kwargs):
+        """
+        Assert that the mock was awaited exactly once and with the specified
+        arguments.
+        """
+        if not self.await_count == 1:
+            msg = (f"Expected {self._mock_name or 'mock'} to have been awaited once."
+                   f" Awaited {self.await_count} times.")
+>           raise AssertionError(msg)
+E           AssertionError: Expected mock to have been awaited once. Awaited 0 times.
 
-tests/test_mcp_task_outcome.py:155: AssertionError
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2362: AssertionError
+----------------------------- Captured stderr call -----------------------------
+task 1 active origin=model
+task 1 done origin=model
 =========================== short test summary info ============================
 FAILED tests/test_mcp_task_outcome.py::test_app_can_distinguish_a_question_and_its_resolution[task.finish-True]
 FAILED tests/test_mcp_task_outcome.py::test_app_can_distinguish_a_question_and_its_resolution[task.dismiss-True]
 FAILED tests/test_mcp_task_outcome.py::test_planner_finishing_a_question_publishes_the_outcome_even_without_a_new_note
-3 failed, 13 passed in 0.49s
+3 failed, 21 passed in 0.34s
