@@ -1,6 +1,3 @@
-$ sh …/pr-evidence/772/pcm_bench.sh origin/main   # 128 s of 24 kHz audio, 512-sample callbacks
-origin/main (39a6b9e):
+# main, v0.6.0 fa158a3
 bytes 6144000 checksum 816000
-median_ms 176.99879099999998 trials_ms [181.0, 170.0, 205.0, 177.0, 178.0, 172.0, 167.0]
-[exit 0]
-
+median_ms 153.4475 trials_ms [146.0, 147.0, 160.0, 172.0, 164.0, 150.0, 153.0]

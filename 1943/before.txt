@@ -1,81 +1,8 @@
-[0/1] Planning build
-Building for debugging...
-[0/9] Write sources
-[1/9] Write swift-version--1AB21518FC5DEDBE.txt
-[3/7] Compiling FreefallApp SpeechModel.swift
-[4/7] Emitting module FreefallApp
-[5/15] Compiling FreefallApp main.swift
-[6/15] Compiling FreefallApp Shots.swift
-[7/15] Compiling FreefallApp SelfTest.swift
-[8/15] Compiling FreefallApp OnboardingVoiceStep.swift
-[9/15] Compiling FreefallApp SettingsView.swift
-[10/15] Compiling FreefallApp OnboardingAgentStep.swift
-[11/15] Compiling FreefallApp OnboardingRender.swift
-[12/15] Compiling FreefallApp OnboardingView.swift
-[12/17] Write Objects.LinkFileList
-[13/17] Linking FreefallApp
-[14/17] Applying FreefallApp
-[16/22] Compiling FreefallAppTests LiveRefusedTests.swift
-[17/22] Compiling FreefallAppTests SpeechModelSettingsTests.swift
-[18/22] Compiling FreefallAppTests SpeechModelsTests.swift
-[19/22] Emitting module FreefallAppTests
-…/main-1226/app/Tests/FreefallAppTests/AskReturnsFocusTests.swift:22:50: warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
- 16 | @Suite(.serialized) struct AskReturnsFocusTests {
- 17 |     static let freefall: pid_t = 900
- 18 |     static let safari: pid_t = 501
-    |                `- note: static property declared here
- 19 |     static let safariID = ProcessIdentity(pid: safari, startSec: 1, startUsec: 0)
- 20 | 
- 21 |     final class Probe {
- 22 |         var front: pid_t? = AskReturnsFocusTests.safari
-    |                                                  `- warning: main actor-isolated static property 'safari' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
- 23 |         var activated: [pid_t] = []
- 24 |         var closed = 0
-[20/22] Compiling FreefallAppTests OnboardingAccessibilityTests.swift
-[20/22] Write Objects.LinkFileList
-ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
-ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
-ld: warning: duplicate -rpath '/Library/Developer/CommandLineTools/Library/Developer/Frameworks' ignored
-[21/22] Linking FreefallPackageTests
-Build complete! (18.40s)
+# This PR's tests with main's SpeechModel.swift, v0.6.0 fa158a3
 ◇ Test run started.
-↳ Testing Library Version: 1902
-↳ Target Platform: arm64e-apple-macos14.0
-◇ Suite SpeechModelsTests started.
-◇ Test installReportsProgressAndHandsBackTheReadyModel() started.
-✔ Test installReportsProgressAndHandsBackTheReadyModel() passed after 0.577 seconds.
-◇ Test aRejectedHashIsShownAndNothingIsSelected() started.
-✔ Test aRejectedHashIsShownAndNothingIsSelected() passed after 0.241 seconds.
-◇ Test cancelStopsTheToolAndTheModelIsMissing() started.
-✔ Test cancelStopsTheToolAndTheModelIsMissing() passed after 0.399 seconds.
-◇ Test readyOutputWaitsForTheHelperToExit() started.
-✔ Test readyOutputWaitsForTheHelperToExit() passed after 0.250 seconds.
-◇ Test cancelBeforeTheFirstProgressLineAllowsAnImmediateRetry() started.
+✔ Test installReportsProgressAndHandsBackTheReadyModel() passed after 0.363 seconds.
+✔ Test aRejectedHashIsShownAndNothingIsSelected() passed after 0.175 seconds.
+✔ Test cancelStopsTheToolAndTheModelIsMissing() passed after 0.356 seconds.
+✔ Test readyOutputWaitsForTheHelperToExit() passed after 0.187 seconds.
 *** Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '*** -[NSConcreteTask terminate]: task not launched'
-*** First throw call stack:
-(
-	0   CoreFoundation                      0x0000000188daf1f0 __exceptionPreprocess + 176
-	1   libobjc.A.dylib                     0x000000018882a91c objc_exception_throw + 88
-	2   Foundation                          0x000000018a608174 _signalRunningTask + 192
-	3   FreefallPackageTests                0x000000010bbbcfa4 $s11FreefallApp12SpeechModelsC6cancelyyF + 136
-	4   FreefallPackageTests                0x000000010bd3d24c $s16FreefallAppTests012SpeechModelsC0V54cancelBeforeTheFirstProgressLineAllowsAnImmediateRetryyyYaKFTY0_ + 316
-	5   FreefallPackageTests                0x000000010bd3cbb1 $s16FreefallAppTests012SpeechModelsC0V04$s16ab8Tests012dE90C0V54cancelBeforeTheFirstProgressLineAllowsAnImmediateRetry4TestfMp_16bae934fccff9dde1fMu_33_2F2584763F99BC9A56D3AA849332588BLLyyYaYbKFZ	6   FreefallPackageTests                0x000000010bd3e61d $s16FreefallAppTests012SpeechModelsC0V04$s16ab8Tests012dE99C0V54cancelBeforeTheFirstProgressLineAllowsAnImmediateRetry4TestfMp_25generatorbae934fccff9dde1fMu_33_2F2584763F99BC9A56D3AA849332588BLL	7   FreefallPackageTests                0x000000010bd3f669 $s16FreefallAppTests012SpeechModelsC0V04$s16ab8Tests012dE99C0V54cancelBeforeTheFirstProgressLineAllowsAnImmediateRetry4TestfMp_25generatorbae934fccff9dde1fMu_33_2F2584763F99BC9A56D3AA849332588BLL	8   Testing                             0x00000001044488a5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZyyYaXEfU_yyYaKXEfU_TQ3_ + 1
-	9   Testing                             0x00000001043a7901 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	10  Testing                             0x0000000104412a2d $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
-	11  Testing                             0x00000001044479d9 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZyyYaXEfU_TQ1_ + 1
-	12  Testing                             0x00000001043a7901 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	13  Testing                             0x00000001043a68a1 $s7Testing14withKnownIssue_14isIntermittent14sourceLocation_4when8matchingyAA7CommentVSg_SbAA06SourceH0VyyYaKXESbyYaXESbAA0D0VYbctYaKFyyYaKXEfU_TQ0_ + 1
-	14  Testing                             0x00000001043a7901 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	15  libswift_Concurrency.dylib          0x000000028e3c2a3d $ss27withTaskCancellationHandler9operation8onCancel9isolationxxyYaKXE_yyYbXEScA_pSgYitYaKlFTQ1_ + 1
-	16  Testing                             0x00000001044c9745 $s7Testinerror: Process '/Library/Developer/CommandLineTools/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path …/main-1226/app/.build/arm64-apple-macosx/debug/FreefallPackageTests.xctest/Contents/MacOS/FreefallPackageTests -Xswiftc -F -Xswiftc /Library/Developer/CommandLineTools/Library/Developer/Frameworks -Xlinker -rpath -Xlinker /Library/Developer/CommandLineTools/Library/Developer/Frameworks -Xlinker -rpath -Xlinker /Library/Developer/CommandLineTools/Library/Developer/usr/lib -Xswiftc -plugin-path -Xswiftc /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing --filter SpeechModelsTests …/main-1226/app/.build/arm64-apple-macosx/debug/FreefallPackageTests.xctest/Contents/MacOS/FreefallPackageTests --testing-library swift-testing' exited with unexpected signal code 6
-g15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ1_ + 1
-	17  Testing                             0x0000000104394fc5 $s7Testing18__checkClosureCall10performing6throws19mismatchExplanation10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGxyYaKXE_SbsAL_pYaKXESSsAL_pcSgAA12__ExpressionVSayAA7C	18  libswift_Concurrency.dylib          0x000000028e3f1c85 $ss9TaskLocalC13withValueImpl_9operation9isolation4file4lineqd__xn_qd__yYaKXEScA_pSgYiSSSutYaKlFTQ1_ + 1
-	19  libswift_Concurrency.dylib          0x000000028e3f18ad $ss9TaskLocalC9withValue_9operation9isolation4file4lineqd__x_qd__yYaKXEScA_pSgYiSSSutYaKlFTQ1_ + 1
-	20  Testing                             0x000000010447cc31 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTt1g5TQ1_ + 1
-	21  Testing                             0x00000001043a68a1 $s7Testing14withKnownIssue_14isIntermittent14sourceLocation_4when8matchingyAA7CommentVSg_SbAA06SourceH0VyyYaKXESbyYaXESbAA0D0VYbctYaKFyyYaKXEfU_TQ0_ + 1
-	22  Testing                             0x00000001043a7901 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	23  libswift_Concurrency.dylib          0x000000028e3f1c85 $ss9TaskLocalC13withValueImpl_9operation9isolation4file4lineqd__xn_qd__yYaKXEScA_pSgYiSSSutYaKlFTQ1_ + 1
-	24  libswift_Concurrency.dylib          0x000000028e3f18ad $ss9TaskLocalC9withValue_9operation9isolation4file4lineqd__x_qd__yYaKXEScA_pSgYiSSSutYaKlFTQ1_ + 1
-	25  Testing                             0x0000000104449f39 $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
-	26  Testing                             0x0000000104458ae9 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nndn_nTQ1_ + 1
-	27  Testing                             0x0000000104446c2d $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ2_ + 1
-	28  Testing                             0x0000000104394fc5 $s7Testing18__checkClosureCall10performing6throws19mismatchExplanation10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGxyYaKXE_SbsAL_pYaKXESSsAL_pcSgAA12__ExpressionVSayAA7C	29  Testing                             0x00000001043b1811 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
-	30  Testing                             0x00000001043a7901 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	31  Testing                             0x000000010445608d $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyY	32  Testing                             0x00000001043a7901 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	33  libswift_Concurrency.dylib          0x000000028e39fec5 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
-)
-libc++abi: terminating due to uncaught exception of type NSException
+	16  Testing                             0x0000000109bb1745 $s7Testinerror: Process '/Library/Developer/CommandLineTools/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path …/app/.build/arm64-apple-macosx/debug/FreefallPackageTests.xctest/Contents/MacOS/FreefallPackageTests -j 3 -Xswiftc -F -Xswiftc /Library/Developer/CommandLineTools/Library/Developer/Frameworks -Xlinker -rpath -Xlinke
