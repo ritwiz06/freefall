@@ -1,136 +1,792 @@
-.........................................FF.FF.......FF.............FFFF [ 54%]
-FFFFFFFFFF...F..........F..................................              [100%]
+fa158a3 (v0.6.0), macOS 26.6.2, Apple M3 Pro
+
+Main's code with this PR's Python tests
+
+..............................................FF.FF........FF........... [ 30%]
+..................................................FFFFFFFFFFFFFF...F.... [ 61%]
+.......F................................................................ [ 92%]
+.................                                                        [100%]
 =================================== FAILURES ===================================
-_________ test_grammar_matches[Open Google Chrome again.-open-extra41] _________
-tests/test_instant.py:93: in test_grammar_matches
-    assert getattr(m, k) == v
-E   AssertionError: assert 'Google Chrome again' == 'Google Chrome'
-E     
-E     - Google Chrome
-E     + Google Chrome again
-E     ?              ++++++
-_ test_grammar_matches[Open the Downloads folder again, please.-open-extra42] __
-tests/test_instant.py:93: in test_grammar_matches
-    assert getattr(m, k) == v
-E   AssertionError: assert 'Downloads folder again' == 'Downloads'
-E     
-E     - Downloads
-E     + Downloads folder again
-_____________ test_grammar_matches[open "Try Again"-open-extra44] ______________
-tests/test_instant.py:91: in test_grammar_matches
-    assert m is not None and m.kind == kind
-E   assert (None is not None)
-_______________ test_grammar_matches[Open VS Code.-open-extra45] _______________
-tests/test_instant.py:93: in test_grammar_matches
-    assert getattr(m, k) == v
-E   AssertionError: assert 'VS Code' == 'Visual Studio Code'
-E     
-E     - Visual Studio Code
-E     + VS Code
+_________ test_grammar_matches[Open Google Chrome again.-open-extra46] _________
+
+text = 'Open Google Chrome again.', kind = 'open'
+extra = {'text': 'Google Chrome'}
+
+    @pytest.mark.parametrize(
+        "text, kind, extra",
+        [
+            ("scroll down", "scroll", dict(dy=360)),
+            ("Scroll up 5", "scroll", dict(dy=-600)),
+            ("scroll down by 2 notches", "scroll", dict(dy=240)),
+            ("scroll down a bit", "scroll", dict(dy=120)),
+            ("scroll up a lot", "scroll", dict(dy=-960)),
+            ("please scroll down.", "scroll", dict(dy=360)),
+            ("Scroll down a full page", "scroll", dict(pages=1.0, dy=0)),
+            ("scroll down a page", "scroll", dict(pages=1.0)),
+            ("scroll up one whole screen", "scroll", dict(pages=-1.0)),
+            ("scroll down 2 pages", "scroll", dict(pages=2.0)),
+            ("scroll down three pages", "scroll", dict(pages=3.0)),
+            ("scroll up half a page", "scroll", dict(pages=-0.5)),
+            ("page down", "scroll", dict(pages=1.0)),
+            ("Page up.", "scroll", dict(pages=-1.0)),
+            ("Another page, please", "scroll", dict(pages=1.0)),
+            ("one more page", "scroll", dict(pages=1.0)),
+            ("next tab", "press", dict(keys=("control", "tab"))),
+            ("go to the previous tab", "press", dict(keys=("control", "shift", "tab"))),
+            ("zoom in", "press", dict(keys=("cmd", "="))),
+            ("zoom out", "press", dict(keys=("cmd", "-"))),
+            ("press cmd+t", "press", dict(keys=("cmd", "t"))),
+            # Any whitespace after the verb, not just a literal space (#422):
+            # pasted text with a tab or nonbreaking space is still this command.
+            ("press\tcmd+t", "press", dict(keys=("cmd", "t"))),
+            ("press\u00a0cmd+t", "press", dict(keys=("cmd", "t"))),
+            ("press command shift t", "press", dict(keys=("cmd", "shift", "t"))),
+            ("press return", "press", dict(keys=("return",))),
+            ("click", "click", dict(count=1, button="left")),
+            ("double click", "click", dict(count=2)),
+            ("double\tclick", "click", dict(count=2)),
+            ("right-click here", "click", dict(button="right")),
+            ("right\u00a0click", "click", dict(button="right")),
+            # A run of whitespace between the modifier and "click" is still that
+            # click (#422): pasted text often carries tabs, double spaces or
+            # nonbreaking spaces, and none of them may downgrade the action.
+            ("double  click", "click", dict(count=2)),
+            ("right  click", "click", dict(button="right")),
+            ("double\u00a0\u00a0click", "click", dict(count=2)),
+            ("right \t click", "click", dict(button="right")),
+            ("double \u00a0 click", "click", dict(count=2)),
+            ("right\u2003click", "click", dict(button="right")),
+            ("type hello world", "type", dict(text="hello world")),
+            ('type "see you at 5, ok"', "type", dict(text="see you at 5, ok")),
+            ('type "Meet at 5, then call"', "type", dict(text="Meet at 5, then call")),
+            ('type "She said "then press Tab" twice"', "type", dict(text='She said "then press Tab" twice')),
+            ("type 'Don't stop, we'll call'", "type", dict(text="Don't stop, we'll call")),
+            ('type "Say "yes" and "no""', "type", dict(text='Say "yes" and "no"')),
+            ('type "["yes", "no"]"', "type", dict(text='["yes", "no"]')),
+            ("type\thello", "type", dict(text="hello")),
+            ("type\u00a0hello", "type", dict(text="hello")),
+            ("open Safari", "open", dict(text="Safari")),
+            ("Open Google Chrome again.", "open", dict(text="Google Chrome")),
+            ("Open the Downloads folder again, please.", "open", dict(text="Downloads folder")),
+            ("open ~/Projects/Try Again", "open", dict(text="~/Projects/Try Again")),
+            ('open "Try Again"', "open", dict(text="Try Again")),
+            ("Open VS Code.", "open", dict(text="Visual Studio Code")),
+            ("open\tSafari", "open", dict(text="Safari")),
+            ("open\u00a0Safari", "open", dict(text="Safari")),
+            ("open the Downloads folder", "open", dict(text="Downloads folder")),  # the Mac client's folder name
+            ("open Music", "open", dict(text="Music")),  # the app (real-404)
+            ("open System Settings", "open", dict(text="System Settings")),
+            ("open ~/Projects", "open", dict(text="~/Projects")),
+        ],
+    )
+    def test_grammar_matches(text, kind, extra):
+        m = instant.match(text, platform="macos")  # cmd zoom; ctrl off macOS (test_platform.py)
+        assert m is not None and m.kind == kind
+        for k, v in extra.items():
+>           assert getattr(m, k) == v
+E           AssertionError: assert 'Google Chrome again' == 'Google Chrome'
+E             
+E             - Google Chrome
+E             + Google Chrome again
+E             ?              ++++++
+
+tests/test_instant.py:99: AssertionError
+_ test_grammar_matches[Open the Downloads folder again, please.-open-extra47] __
+
+text = 'Open the Downloads folder again, please.', kind = 'open'
+extra = {'text': 'Downloads folder'}
+
+    @pytest.mark.parametrize(
+        "text, kind, extra",
+        [
+            ("scroll down", "scroll", dict(dy=360)),
+            ("Scroll up 5", "scroll", dict(dy=-600)),
+            ("scroll down by 2 notches", "scroll", dict(dy=240)),
+            ("scroll down a bit", "scroll", dict(dy=120)),
+            ("scroll up a lot", "scroll", dict(dy=-960)),
+            ("please scroll down.", "scroll", dict(dy=360)),
+            ("Scroll down a full page", "scroll", dict(pages=1.0, dy=0)),
+            ("scroll down a page", "scroll", dict(pages=1.0)),
+            ("scroll up one whole screen", "scroll", dict(pages=-1.0)),
+            ("scroll down 2 pages", "scroll", dict(pages=2.0)),
+            ("scroll down three pages", "scroll", dict(pages=3.0)),
+            ("scroll up half a page", "scroll", dict(pages=-0.5)),
+            ("page down", "scroll", dict(pages=1.0)),
+            ("Page up.", "scroll", dict(pages=-1.0)),
+            ("Another page, please", "scroll", dict(pages=1.0)),
+            ("one more page", "scroll", dict(pages=1.0)),
+            ("next tab", "press", dict(keys=("control", "tab"))),
+            ("go to the previous tab", "press", dict(keys=("control", "shift", "tab"))),
+            ("zoom in", "press", dict(keys=("cmd", "="))),
+            ("zoom out", "press", dict(keys=("cmd", "-"))),
+            ("press cmd+t", "press", dict(keys=("cmd", "t"))),
+            # Any whitespace after the verb, not just a literal space (#422):
+            # pasted text with a tab or nonbreaking space is still this command.
+            ("press\tcmd+t", "press", dict(keys=("cmd", "t"))),
+            ("press\u00a0cmd+t", "press", dict(keys=("cmd", "t"))),
+            ("press command shift t", "press", dict(keys=("cmd", "shift", "t"))),
+            ("press return", "press", dict(keys=("return",))),
+            ("click", "click", dict(count=1, button="left")),
+            ("double click", "click", dict(count=2)),
+            ("double\tclick", "click", dict(count=2)),
+            ("right-click here", "click", dict(button="right")),
+            ("right\u00a0click", "click", dict(button="right")),
+            # A run of whitespace between the modifier and "click" is still that
+            # click (#422): pasted text often carries tabs, double spaces or
+            # nonbreaking spaces, and none of them may downgrade the action.
+            ("double  click", "click", dict(count=2)),
+            ("right  click", "click", dict(button="right")),
+            ("double\u00a0\u00a0click", "click", dict(count=2)),
+            ("right \t click", "click", dict(button="right")),
+            ("double \u00a0 click", "click", dict(count=2)),
+            ("right\u2003click", "click", dict(button="right")),
+            ("type hello world", "type", dict(text="hello world")),
+            ('type "see you at 5, ok"', "type", dict(text="see you at 5, ok")),
+            ('type "Meet at 5, then call"', "type", dict(text="Meet at 5, then call")),
+            ('type "She said "then press Tab" twice"', "type", dict(text='She said "then press Tab" twice')),
+            ("type 'Don't stop, we'll call'", "type", dict(text="Don't stop, we'll call")),
+            ('type "Say "yes" and "no""', "type", dict(text='Say "yes" and "no"')),
+            ('type "["yes", "no"]"', "type", dict(text='["yes", "no"]')),
+            ("type\thello", "type", dict(text="hello")),
+            ("type\u00a0hello", "type", dict(text="hello")),
+            ("open Safari", "open", dict(text="Safari")),
+            ("Open Google Chrome again.", "open", dict(text="Google Chrome")),
+            ("Open the Downloads folder again, please.", "open", dict(text="Downloads folder")),
+            ("open ~/Projects/Try Again", "open", dict(text="~/Projects/Try Again")),
+            ('open "Try Again"', "open", dict(text="Try Again")),
+            ("Open VS Code.", "open", dict(text="Visual Studio Code")),
+            ("open\tSafari", "open", dict(text="Safari")),
+            ("open\u00a0Safari", "open", dict(text="Safari")),
+            ("open the Downloads folder", "open", dict(text="Downloads folder")),  # the Mac client's folder name
+            ("open Music", "open", dict(text="Music")),  # the app (real-404)
+            ("open System Settings", "open", dict(text="System Settings")),
+            ("open ~/Projects", "open", dict(text="~/Projects")),
+        ],
+    )
+    def test_grammar_matches(text, kind, extra):
+        m = instant.match(text, platform="macos")  # cmd zoom; ctrl off macOS (test_platform.py)
+        assert m is not None and m.kind == kind
+        for k, v in extra.items():
+>           assert getattr(m, k) == v
+E           AssertionError: assert 'Downloads folder again' == 'Downloads folder'
+E             
+E             - Downloads folder
+E             + Downloads folder again
+E             ?                 ++++++
+
+tests/test_instant.py:99: AssertionError
+_____________ test_grammar_matches[open "Try Again"-open-extra49] ______________
+
+text = 'open "Try Again"', kind = 'open', extra = {'text': 'Try Again'}
+
+    @pytest.mark.parametrize(
+        "text, kind, extra",
+        [
+            ("scroll down", "scroll", dict(dy=360)),
+            ("Scroll up 5", "scroll", dict(dy=-600)),
+            ("scroll down by 2 notches", "scroll", dict(dy=240)),
+            ("scroll down a bit", "scroll", dict(dy=120)),
+            ("scroll up a lot", "scroll", dict(dy=-960)),
+            ("please scroll down.", "scroll", dict(dy=360)),
+            ("Scroll down a full page", "scroll", dict(pages=1.0, dy=0)),
+            ("scroll down a page", "scroll", dict(pages=1.0)),
+            ("scroll up one whole screen", "scroll", dict(pages=-1.0)),
+            ("scroll down 2 pages", "scroll", dict(pages=2.0)),
+            ("scroll down three pages", "scroll", dict(pages=3.0)),
+            ("scroll up half a page", "scroll", dict(pages=-0.5)),
+            ("page down", "scroll", dict(pages=1.0)),
+            ("Page up.", "scroll", dict(pages=-1.0)),
+            ("Another page, please", "scroll", dict(pages=1.0)),
+            ("one more page", "scroll", dict(pages=1.0)),
+            ("next tab", "press", dict(keys=("control", "tab"))),
+            ("go to the previous tab", "press", dict(keys=("control", "shift", "tab"))),
+            ("zoom in", "press", dict(keys=("cmd", "="))),
+            ("zoom out", "press", dict(keys=("cmd", "-"))),
+            ("press cmd+t", "press", dict(keys=("cmd", "t"))),
+            # Any whitespace after the verb, not just a literal space (#422):
+            # pasted text with a tab or nonbreaking space is still this command.
+            ("press\tcmd+t", "press", dict(keys=("cmd", "t"))),
+            ("press\u00a0cmd+t", "press", dict(keys=("cmd", "t"))),
+            ("press command shift t", "press", dict(keys=("cmd", "shift", "t"))),
+            ("press return", "press", dict(keys=("return",))),
+            ("click", "click", dict(count=1, button="left")),
+            ("double click", "click", dict(count=2)),
+            ("double\tclick", "click", dict(count=2)),
+            ("right-click here", "click", dict(button="right")),
+            ("right\u00a0click", "click", dict(button="right")),
+            # A run of whitespace between the modifier and "click" is still that
+            # click (#422): pasted text often carries tabs, double spaces or
+            # nonbreaking spaces, and none of them may downgrade the action.
+            ("double  click", "click", dict(count=2)),
+            ("right  click", "click", dict(button="right")),
+            ("double\u00a0\u00a0click", "click", dict(count=2)),
+            ("right \t click", "click", dict(button="right")),
+            ("double \u00a0 click", "click", dict(count=2)),
+            ("right\u2003click", "click", dict(button="right")),
+            ("type hello world", "type", dict(text="hello world")),
+            ('type "see you at 5, ok"', "type", dict(text="see you at 5, ok")),
+            ('type "Meet at 5, then call"', "type", dict(text="Meet at 5, then call")),
+            ('type "She said "then press Tab" twice"', "type", dict(text='She said "then press Tab" twice')),
+            ("type 'Don't stop, we'll call'", "type", dict(text="Don't stop, we'll call")),
+            ('type "Say "yes" and "no""', "type", dict(text='Say "yes" and "no"')),
+            ('type "["yes", "no"]"', "type", dict(text='["yes", "no"]')),
+            ("type\thello", "type", dict(text="hello")),
+            ("type\u00a0hello", "type", dict(text="hello")),
+            ("open Safari", "open", dict(text="Safari")),
+            ("Open Google Chrome again.", "open", dict(text="Google Chrome")),
+            ("Open the Downloads folder again, please.", "open", dict(text="Downloads folder")),
+            ("open ~/Projects/Try Again", "open", dict(text="~/Projects/Try Again")),
+            ('open "Try Again"', "open", dict(text="Try Again")),
+            ("Open VS Code.", "open", dict(text="Visual Studio Code")),
+            ("open\tSafari", "open", dict(text="Safari")),
+            ("open\u00a0Safari", "open", dict(text="Safari")),
+            ("open the Downloads folder", "open", dict(text="Downloads folder")),  # the Mac client's folder name
+            ("open Music", "open", dict(text="Music")),  # the app (real-404)
+            ("open System Settings", "open", dict(text="System Settings")),
+            ("open ~/Projects", "open", dict(text="~/Projects")),
+        ],
+    )
+    def test_grammar_matches(text, kind, extra):
+        m = instant.match(text, platform="macos")  # cmd zoom; ctrl off macOS (test_platform.py)
+>       assert m is not None and m.kind == kind
+E       assert (None is not None)
+
+tests/test_instant.py:97: AssertionError
+_______________ test_grammar_matches[Open VS Code.-open-extra50] _______________
+
+text = 'Open VS Code.', kind = 'open', extra = {'text': 'Visual Studio Code'}
+
+    @pytest.mark.parametrize(
+        "text, kind, extra",
+        [
+            ("scroll down", "scroll", dict(dy=360)),
+            ("Scroll up 5", "scroll", dict(dy=-600)),
+            ("scroll down by 2 notches", "scroll", dict(dy=240)),
+            ("scroll down a bit", "scroll", dict(dy=120)),
+            ("scroll up a lot", "scroll", dict(dy=-960)),
+            ("please scroll down.", "scroll", dict(dy=360)),
+            ("Scroll down a full page", "scroll", dict(pages=1.0, dy=0)),
+            ("scroll down a page", "scroll", dict(pages=1.0)),
+            ("scroll up one whole screen", "scroll", dict(pages=-1.0)),
+            ("scroll down 2 pages", "scroll", dict(pages=2.0)),
+            ("scroll down three pages", "scroll", dict(pages=3.0)),
+            ("scroll up half a page", "scroll", dict(pages=-0.5)),
+            ("page down", "scroll", dict(pages=1.0)),
+            ("Page up.", "scroll", dict(pages=-1.0)),
+            ("Another page, please", "scroll", dict(pages=1.0)),
+            ("one more page", "scroll", dict(pages=1.0)),
+            ("next tab", "press", dict(keys=("control", "tab"))),
+            ("go to the previous tab", "press", dict(keys=("control", "shift", "tab"))),
+            ("zoom in", "press", dict(keys=("cmd", "="))),
+            ("zoom out", "press", dict(keys=("cmd", "-"))),
+            ("press cmd+t", "press", dict(keys=("cmd", "t"))),
+            # Any whitespace after the verb, not just a literal space (#422):
+            # pasted text with a tab or nonbreaking space is still this command.
+            ("press\tcmd+t", "press", dict(keys=("cmd", "t"))),
+            ("press\u00a0cmd+t", "press", dict(keys=("cmd", "t"))),
+            ("press command shift t", "press", dict(keys=("cmd", "shift", "t"))),
+            ("press return", "press", dict(keys=("return",))),
+            ("click", "click", dict(count=1, button="left")),
+            ("double click", "click", dict(count=2)),
+            ("double\tclick", "click", dict(count=2)),
+            ("right-click here", "click", dict(button="right")),
+            ("right\u00a0click", "click", dict(button="right")),
+            # A run of whitespace between the modifier and "click" is still that
+            # click (#422): pasted text often carries tabs, double spaces or
+            # nonbreaking spaces, and none of them may downgrade the action.
+            ("double  click", "click", dict(count=2)),
+            ("right  click", "click", dict(button="right")),
+            ("double\u00a0\u00a0click", "click", dict(count=2)),
+            ("right \t click", "click", dict(button="right")),
+            ("double \u00a0 click", "click", dict(count=2)),
+            ("right\u2003click", "click", dict(button="right")),
+            ("type hello world", "type", dict(text="hello world")),
+            ('type "see you at 5, ok"', "type", dict(text="see you at 5, ok")),
+            ('type "Meet at 5, then call"', "type", dict(text="Meet at 5, then call")),
+            ('type "She said "then press Tab" twice"', "type", dict(text='She said "then press Tab" twice')),
+            ("type 'Don't stop, we'll call'", "type", dict(text="Don't stop, we'll call")),
+            ('type "Say "yes" and "no""', "type", dict(text='Say "yes" and "no"')),
+            ('type "["yes", "no"]"', "type", dict(text='["yes", "no"]')),
+            ("type\thello", "type", dict(text="hello")),
+            ("type\u00a0hello", "type", dict(text="hello")),
+            ("open Safari", "open", dict(text="Safari")),
+            ("Open Google Chrome again.", "open", dict(text="Google Chrome")),
+            ("Open the Downloads folder again, please.", "open", dict(text="Downloads folder")),
+            ("open ~/Projects/Try Again", "open", dict(text="~/Projects/Try Again")),
+            ('open "Try Again"', "open", dict(text="Try Again")),
+            ("Open VS Code.", "open", dict(text="Visual Studio Code")),
+            ("open\tSafari", "open", dict(text="Safari")),
+            ("open\u00a0Safari", "open", dict(text="Safari")),
+            ("open the Downloads folder", "open", dict(text="Downloads folder")),  # the Mac client's folder name
+            ("open Music", "open", dict(text="Music")),  # the app (real-404)
+            ("open System Settings", "open", dict(text="System Settings")),
+            ("open ~/Projects", "open", dict(text="~/Projects")),
+        ],
+    )
+    def test_grammar_matches(text, kind, extra):
+        m = instant.match(text, platform="macos")  # cmd zoom; ctrl off macOS (test_platform.py)
+        assert m is not None and m.kind == kind
+        for k, v in extra.items():
+>           assert getattr(m, k) == v
+E           AssertionError: assert 'VS Code' == 'Visual Studio Code'
+E             
+E             - Visual Studio Code
+E             + VS Code
+
+tests/test_instant.py:99: AssertionError
 ____ test_everything_else_goes_to_the_model[open the browser window again] _____
-tests/test_instant.py:119: in test_everything_else_goes_to_the_model
-    assert instant.match(text) is None
-E   AssertionError: assert Intent(kind='open', text='browser window again', keys=(), dx=0, dy=0, button='left', count=1, scale=1.0, pages=0.0, switch=False, element=0) is None
-E    +  where Intent(kind='open', text='browser window again', keys=(), dx=0, dy=0, button='left', count=1, scale=1.0, pages=0.0, switch=False, element=0) = <function match at 0x10b187ba0>('open the browser window again')
-E    +    where <function match at 0x10b187ba0> = instant.match
+
+text = 'open the browser window again'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "find the cheapest flight to Lisbon",
+            "open settings and turn on dark mode",
+            "open the browser window again",
+            "open sample project VS Code",
+            "open the file in Preview",
+            "type a reply to Anna",
+            "type thanks, see you then",
+            'type "Ada" then press Tab and type "Lovelace"',
+            'type "Ada" into "First Name"',
+            'type "Ada" into First Name',
+            "type 'O'Neil' in James' 'Last Name'",
+            "type 'Ada' into John's 'First Name'",
+            r'type "Say \"yes\"" then type "no"',
+            "type “Ada”, THEN type “Lovelace”",
+            "press the blue button",
+            "scroll down and click buy",
+            "scroll down 500",
+            "click the Send button",
+            "again",  # no scroll yet
+            "a little more",
+            "",
+            "   ",
+            "type",
+            "open",
+        ],
+    )
+    def test_everything_else_goes_to_the_model(text):
+>       assert instant.match(text) is None
+E       AssertionError: assert Intent(kind='open', text='browser window again', keys=(), dx=0, dy=0, button='left', count=1, scale=1.0, pages=0.0, switch=False, local=False, direct=False, element=0) is None
+E        +  where Intent(kind='open', text='browser window again', keys=(), dx=0, dy=0, button='left', count=1, scale=1.0, pages=0.0, switch=False, local=False, direct=False, element=0) = <function match at 0x10b05fe20>('open the browser window again')
+E        +    where <function match at 0x10b05fe20> = instant.match
+
+tests/test_instant.py:132: AssertionError
 _____ test_everything_else_goes_to_the_model[open sample project VS Code] ______
-tests/test_instant.py:119: in test_everything_else_goes_to_the_model
-    assert instant.match(text) is None
-E   AssertionError: assert Intent(kind='open', text='sample project VS Code', keys=(), dx=0, dy=0, button='left', count=1, scale=1.0, pages=0.0, switch=False, element=0) is None
-E    +  where Intent(kind='open', text='sample project VS Code', keys=(), dx=0, dy=0, button='left', count=1, scale=1.0, pages=0.0, switch=False, element=0) = <function match at 0x10b187ba0>('open sample project VS Code')
-E    +    where <function match at 0x10b187ba0> = instant.match
+
+text = 'open sample project VS Code'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "find the cheapest flight to Lisbon",
+            "open settings and turn on dark mode",
+            "open the browser window again",
+            "open sample project VS Code",
+            "open the file in Preview",
+            "type a reply to Anna",
+            "type thanks, see you then",
+            'type "Ada" then press Tab and type "Lovelace"',
+            'type "Ada" into "First Name"',
+            'type "Ada" into First Name',
+            "type 'O'Neil' in James' 'Last Name'",
+            "type 'Ada' into John's 'First Name'",
+            r'type "Say \"yes\"" then type "no"',
+            "type “Ada”, THEN type “Lovelace”",
+            "press the blue button",
+            "scroll down and click buy",
+            "scroll down 500",
+            "click the Send button",
+            "again",  # no scroll yet
+            "a little more",
+            "",
+            "   ",
+            "type",
+            "open",
+        ],
+    )
+    def test_everything_else_goes_to_the_model(text):
+>       assert instant.match(text) is None
+E       AssertionError: assert Intent(kind='open', text='sample project VS Code', keys=(), dx=0, dy=0, button='left', count=1, scale=1.0, pages=0.0, switch=False, local=False, direct=False, element=0) is None
+E        +  where Intent(kind='open', text='sample project VS Code', keys=(), dx=0, dy=0, button='left', count=1, scale=1.0, pages=0.0, switch=False, local=False, direct=False, element=0) = <function match at 0x10b05fe20>('open sample project VS Code')
+E        +    where <function match at 0x10b05fe20> = instant.match
+
+tests/test_instant.py:132: AssertionError
 _ test_window_focus_requires_client_capability[Switch to the summer notes window.-summer notes] _
-tests/test_instant.py:135: in test_window_focus_requires_client_capability
-    assert instant.match(text, window_focus=False) is None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+text = 'Switch to the summer notes window.', query = 'summer notes'
+
+    @pytest.mark.parametrize(
+        ("text", "query"),
+        [
+            ("Switch to the summer notes window.", "summer notes"),
+            ("Open my demo project VS Code window", "demo project VS Code"),
+            ("open demo project VS Code", "demo project VS Code"),
+            ("Focus the window named Summer Notes in Preview", "Summer Notes in Preview"),
+            ("Open the Summer Notes window in Preview", "Summer Notes [in] Preview"),
+            ("Switch to the Work in Progress window", "Work in Progress"),
+            ("Switch to the Work in Progress window in Preview", "Work in Progress [in] Preview"),
+        ],
+    )
+    def test_window_focus_requires_client_capability(text, query):
+>       assert instant.match(text, window_focus=False) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:234: TypeError
 _ test_window_focus_requires_client_capability[Open my demo project VS Code window-demo project VS Code] _
-tests/test_instant.py:135: in test_window_focus_requires_client_capability
-    assert instant.match(text, window_focus=False) is None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+text = 'Open my demo project VS Code window', query = 'demo project VS Code'
+
+    @pytest.mark.parametrize(
+        ("text", "query"),
+        [
+            ("Switch to the summer notes window.", "summer notes"),
+            ("Open my demo project VS Code window", "demo project VS Code"),
+            ("open demo project VS Code", "demo project VS Code"),
+            ("Focus the window named Summer Notes in Preview", "Summer Notes in Preview"),
+            ("Open the Summer Notes window in Preview", "Summer Notes [in] Preview"),
+            ("Switch to the Work in Progress window", "Work in Progress"),
+            ("Switch to the Work in Progress window in Preview", "Work in Progress [in] Preview"),
+        ],
+    )
+    def test_window_focus_requires_client_capability(text, query):
+>       assert instant.match(text, window_focus=False) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:234: TypeError
 _ test_window_focus_requires_client_capability[open demo project VS Code-demo project VS Code] _
-tests/test_instant.py:135: in test_window_focus_requires_client_capability
-    assert instant.match(text, window_focus=False) is None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+text = 'open demo project VS Code', query = 'demo project VS Code'
+
+    @pytest.mark.parametrize(
+        ("text", "query"),
+        [
+            ("Switch to the summer notes window.", "summer notes"),
+            ("Open my demo project VS Code window", "demo project VS Code"),
+            ("open demo project VS Code", "demo project VS Code"),
+            ("Focus the window named Summer Notes in Preview", "Summer Notes in Preview"),
+            ("Open the Summer Notes window in Preview", "Summer Notes [in] Preview"),
+            ("Switch to the Work in Progress window", "Work in Progress"),
+            ("Switch to the Work in Progress window in Preview", "Work in Progress [in] Preview"),
+        ],
+    )
+    def test_window_focus_requires_client_capability(text, query):
+>       assert instant.match(text, window_focus=False) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:234: TypeError
 _ test_window_focus_requires_client_capability[Focus the window named Summer Notes in Preview-Summer Notes in Preview] _
-tests/test_instant.py:135: in test_window_focus_requires_client_capability
-    assert instant.match(text, window_focus=False) is None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+text = 'Focus the window named Summer Notes in Preview'
+query = 'Summer Notes in Preview'
+
+    @pytest.mark.parametrize(
+        ("text", "query"),
+        [
+            ("Switch to the summer notes window.", "summer notes"),
+            ("Open my demo project VS Code window", "demo project VS Code"),
+            ("open demo project VS Code", "demo project VS Code"),
+            ("Focus the window named Summer Notes in Preview", "Summer Notes in Preview"),
+            ("Open the Summer Notes window in Preview", "Summer Notes [in] Preview"),
+            ("Switch to the Work in Progress window", "Work in Progress"),
+            ("Switch to the Work in Progress window in Preview", "Work in Progress [in] Preview"),
+        ],
+    )
+    def test_window_focus_requires_client_capability(text, query):
+>       assert instant.match(text, window_focus=False) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:234: TypeError
 _ test_window_focus_requires_client_capability[Open the Summer Notes window in Preview-Summer Notes [in] Preview] _
-tests/test_instant.py:135: in test_window_focus_requires_client_capability
-    assert instant.match(text, window_focus=False) is None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+text = 'Open the Summer Notes window in Preview'
+query = 'Summer Notes [in] Preview'
+
+    @pytest.mark.parametrize(
+        ("text", "query"),
+        [
+            ("Switch to the summer notes window.", "summer notes"),
+            ("Open my demo project VS Code window", "demo project VS Code"),
+            ("open demo project VS Code", "demo project VS Code"),
+            ("Focus the window named Summer Notes in Preview", "Summer Notes in Preview"),
+            ("Open the Summer Notes window in Preview", "Summer Notes [in] Preview"),
+            ("Switch to the Work in Progress window", "Work in Progress"),
+            ("Switch to the Work in Progress window in Preview", "Work in Progress [in] Preview"),
+        ],
+    )
+    def test_window_focus_requires_client_capability(text, query):
+>       assert instant.match(text, window_focus=False) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:234: TypeError
 _ test_window_focus_requires_client_capability[Switch to the Work in Progress window-Work in Progress] _
-tests/test_instant.py:135: in test_window_focus_requires_client_capability
-    assert instant.match(text, window_focus=False) is None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+text = 'Switch to the Work in Progress window', query = 'Work in Progress'
+
+    @pytest.mark.parametrize(
+        ("text", "query"),
+        [
+            ("Switch to the summer notes window.", "summer notes"),
+            ("Open my demo project VS Code window", "demo project VS Code"),
+            ("open demo project VS Code", "demo project VS Code"),
+            ("Focus the window named Summer Notes in Preview", "Summer Notes in Preview"),
+            ("Open the Summer Notes window in Preview", "Summer Notes [in] Preview"),
+            ("Switch to the Work in Progress window", "Work in Progress"),
+            ("Switch to the Work in Progress window in Preview", "Work in Progress [in] Preview"),
+        ],
+    )
+    def test_window_focus_requires_client_capability(text, query):
+>       assert instant.match(text, window_focus=False) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:234: TypeError
 _ test_window_focus_requires_client_capability[Switch to the Work in Progress window in Preview-Work in Progress [in] Preview] _
-tests/test_instant.py:135: in test_window_focus_requires_client_capability
-    assert instant.match(text, window_focus=False) is None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+text = 'Switch to the Work in Progress window in Preview'
+query = 'Work in Progress [in] Preview'
+
+    @pytest.mark.parametrize(
+        ("text", "query"),
+        [
+            ("Switch to the summer notes window.", "summer notes"),
+            ("Open my demo project VS Code window", "demo project VS Code"),
+            ("open demo project VS Code", "demo project VS Code"),
+            ("Focus the window named Summer Notes in Preview", "Summer Notes in Preview"),
+            ("Open the Summer Notes window in Preview", "Summer Notes [in] Preview"),
+            ("Switch to the Work in Progress window", "Work in Progress"),
+            ("Switch to the Work in Progress window in Preview", "Work in Progress [in] Preview"),
+        ],
+    )
+    def test_window_focus_requires_client_capability(text, query):
+>       assert instant.match(text, window_focus=False) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:234: TypeError
 __ test_window_lookup_does_not_swallow_other_tasks[open a new browser window] __
-tests/test_instant.py:151: in test_window_lookup_does_not_swallow_other_tasks
-    assert instant.match(text, window_focus=True) is None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+text = 'open a new browser window'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "open a new browser window",
+            "open Summer and send the window",
+            "open a new window",
+            "open Summer [in] Preview window",
+            "open Summer window in Preview [in] Notes",
+            "open Summer window in Preview then quit",
+        ],
+    )
+    def test_window_lookup_does_not_swallow_other_tasks(text):
+>       assert instant.match(text, window_focus=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:250: TypeError
 _ test_window_lookup_does_not_swallow_other_tasks[open Summer and send the window] _
-tests/test_instant.py:151: in test_window_lookup_does_not_swallow_other_tasks
-    assert instant.match(text, window_focus=True) is None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+text = 'open Summer and send the window'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "open a new browser window",
+            "open Summer and send the window",
+            "open a new window",
+            "open Summer [in] Preview window",
+            "open Summer window in Preview [in] Notes",
+            "open Summer window in Preview then quit",
+        ],
+    )
+    def test_window_lookup_does_not_swallow_other_tasks(text):
+>       assert instant.match(text, window_focus=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:250: TypeError
 ______ test_window_lookup_does_not_swallow_other_tasks[open a new window] ______
-tests/test_instant.py:151: in test_window_lookup_does_not_swallow_other_tasks
-    assert instant.match(text, window_focus=True) is None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+text = 'open a new window'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "open a new browser window",
+            "open Summer and send the window",
+            "open a new window",
+            "open Summer [in] Preview window",
+            "open Summer window in Preview [in] Notes",
+            "open Summer window in Preview then quit",
+        ],
+    )
+    def test_window_lookup_does_not_swallow_other_tasks(text):
+>       assert instant.match(text, window_focus=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:250: TypeError
 _ test_window_lookup_does_not_swallow_other_tasks[open Summer [in] Preview window] _
-tests/test_instant.py:151: in test_window_lookup_does_not_swallow_other_tasks
-    assert instant.match(text, window_focus=True) is None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+text = 'open Summer [in] Preview window'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "open a new browser window",
+            "open Summer and send the window",
+            "open a new window",
+            "open Summer [in] Preview window",
+            "open Summer window in Preview [in] Notes",
+            "open Summer window in Preview then quit",
+        ],
+    )
+    def test_window_lookup_does_not_swallow_other_tasks(text):
+>       assert instant.match(text, window_focus=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:250: TypeError
 _ test_window_lookup_does_not_swallow_other_tasks[open Summer window in Preview [in] Notes] _
-tests/test_instant.py:151: in test_window_lookup_does_not_swallow_other_tasks
-    assert instant.match(text, window_focus=True) is None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+text = 'open Summer window in Preview [in] Notes'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "open a new browser window",
+            "open Summer and send the window",
+            "open a new window",
+            "open Summer [in] Preview window",
+            "open Summer window in Preview [in] Notes",
+            "open Summer window in Preview then quit",
+        ],
+    )
+    def test_window_lookup_does_not_swallow_other_tasks(text):
+>       assert instant.match(text, window_focus=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:250: TypeError
 _ test_window_lookup_does_not_swallow_other_tasks[open Summer window in Preview then quit] _
-tests/test_instant.py:151: in test_window_lookup_does_not_swallow_other_tasks
-    assert instant.match(text, window_focus=True) is None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+text = 'open Summer window in Preview then quit'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "open a new browser window",
+            "open Summer and send the window",
+            "open a new window",
+            "open Summer [in] Preview window",
+            "open Summer window in Preview [in] Notes",
+            "open Summer window in Preview then quit",
+        ],
+    )
+    def test_window_lookup_does_not_swallow_other_tasks(text):
+>       assert instant.match(text, window_focus=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:250: TypeError
 ______________ test_window_focus_respects_browser_shortcut_scope _______________
-tests/test_instant.py:155: in test_window_focus_respects_browser_shortcut_scope
-    assert instant.match("open a new tab", window_focus=True, app="Safari", platform="macos") == instant.Intent(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+    def test_window_focus_respects_browser_shortcut_scope():
+>       assert instant.match("open a new tab", window_focus=True, app="Safari", platform="macos") == instant.Intent(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "press", keys=("cmd", "t")
+        )
+E       TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:254: TypeError
 _____________ test_padded_requests_match_or_fall_through_promptly ______________
-tests/test_instant.py:184: in test_padded_requests_match_or_fall_through_promptly
-    assert instant.match(f"open Downloads{gap}folder", window_focus=True) == instant.Intent(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   TypeError: match() got an unexpected keyword argument 'window_focus'
+
+    def test_padded_requests_match_or_fall_through_promptly():
+        # Pasted columns can contain long runs of spaces. As in the safety
+        # timing test, take the best of three to tolerate a busy runner.
+        gap = " " * 1900
+        elapsed = []
+        for _ in range(3):
+            start = time.perf_counter()
+            assert instant.match(f'type "A{gap}B"') == instant.Intent("type", text=f"A{gap}B")
+            assert instant.match(f"press ctrl{gap}t") == instant.Intent("press", keys=("control", "t"))
+>           assert instant.match(f"open Downloads{gap}folder", platform="linux", window_focus=True) == instant.Intent(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                "open", text="Downloads", local=True
+            )
+E           TypeError: match() got an unexpected keyword argument 'window_focus'
+
+tests/test_instant.py:287: TypeError
 ________ test_ambiguous_window_asks_for_clarification_without_planning _________
-tests/test_instant.py:306: in until
-    event = json.loads(await ws.recv())
-                       ^^^^^^^^^^^^^^^
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
+
+ws = <websockets.asyncio.client.ClientConnection object at 0x10bb88aa0>
+kind = 'computer.commands', fields = {}
+
+    async def until(ws, kind, **fields):
+        async with asyncio.timeout(3):
+            while True:
+>               event = json.loads(await ws.recv())
+                                   ^^^^^^^^^^^^^^^
+
+tests/test_instant.py:415: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
     return await self.recv_messages.get(decode)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
+.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
     frame = await self.frames.get(not self.closed)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: in get
-    await self.get_waiter
-E   asyncio.exceptions.CancelledError
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <websockets.asyncio.messages.SimpleQueue object at 0x10bb8a210>
+block = True
+
+    async def get(self, block: bool = True) -> T:
+        """Remove and return an item from the queue, waiting if necessary."""
+        if not self.queue:
+            if not block:
+                raise EOFError("stream of frames ended")
+            assert self.get_waiter is None, "cannot call get() concurrently"
+            self.get_waiter = self.loop.create_future()
+            try:
+>               await self.get_waiter
+E               asyncio.exceptions.CancelledError
+
+.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: CancelledError
 
 The above exception was the direct cause of the following exception:
-tests/test_instant.py:505: in test_ambiguous_window_asks_for_clarification_without_planning
-    asyncio.run(run())
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b98a180>
+
+    def test_ambiguous_window_asks_for_clarification_without_planning(monkeypatch):
+        NoNetwork(monkeypatch)
+    
+        async def run():
+            async with client("drive", capabilities=["window.focus"]) as (ws, s):
+                await send(ws, "input.text.append", text="Switch to the summer notes window")
+                command = (await until(ws, "computer.commands"))["cmds"][0]
+                assert command["line"] == 'open "[window] summer notes"'
+                assert command["mode"] == "drive"
+                await ack(ws, command, ok=False, error="window_ambiguous")
+                question = (await until(ws, "say"))["text"]
+                assert "more specific title" in question
+                stopped = await until(ws, "task.updated", state="stopped")
+                assert question in stopped["notes"]
+                await asyncio.wait_for(s.job, 1)
+                assert not s.acted
+    
+>       asyncio.run(run())
+
+tests/test_instant.py:616: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 ~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
@@ -140,20 +796,45 @@ tests/test_instant.py:505: in test_ambiguous_window_asks_for_clarification_witho
 ~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-tests/test_instant.py:494: in run
+tests/test_instant.py:605: in run
     command = (await until(ws, "computer.commands"))["cmds"][0]
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_instant.py:304: in until
+tests/test_instant.py:413: in until
     async with asyncio.timeout(3):
                ^^^^^^^^^^^^^^^^^^
-~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py:115: in __aexit__
-    raise TimeoutError from exc_val
-E   TimeoutError
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Timeout [expired]>
+exc_type = <class 'asyncio.exceptions.CancelledError'>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x10ba96f80>
+
+    async def __aexit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_val: Optional[BaseException],
+        exc_tb: Optional[TracebackType],
+    ) -> Optional[bool]:
+        assert self._state in (_State.ENTERED, _State.EXPIRING)
+    
+        if self._timeout_handler is not None:
+            self._timeout_handler.cancel()
+            self._timeout_handler = None
+    
+        if self._state is _State.EXPIRING:
+            self._state = _State.EXPIRED
+    
+            if self._task.uncancel() <= self._cancelling and exc_type is exceptions.CancelledError:
+                # Since there are no new cancel requests, we're
+                # handling this.
+>               raise TimeoutError from exc_val
+E               TimeoutError
+
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py:115: TimeoutError
 =========================== short test summary info ============================
-FAILED tests/test_instant.py::test_grammar_matches[Open Google Chrome again.-open-extra41]
-FAILED tests/test_instant.py::test_grammar_matches[Open the Downloads folder again, please.-open-extra42]
-FAILED tests/test_instant.py::test_grammar_matches[open "Try Again"-open-extra44]
-FAILED tests/test_instant.py::test_grammar_matches[Open VS Code.-open-extra45]
+FAILED tests/test_instant.py::test_grammar_matches[Open Google Chrome again.-open-extra46]
+FAILED tests/test_instant.py::test_grammar_matches[Open the Downloads folder again, please.-open-extra47]
+FAILED tests/test_instant.py::test_grammar_matches[open "Try Again"-open-extra49]
+FAILED tests/test_instant.py::test_grammar_matches[Open VS Code.-open-extra50]
 FAILED tests/test_instant.py::test_everything_else_goes_to_the_model[open the browser window again]
 FAILED tests/test_instant.py::test_everything_else_goes_to_the_model[open sample project VS Code]
 FAILED tests/test_instant.py::test_window_focus_requires_client_capability[Switch to the summer notes window.-summer notes]
@@ -172,4 +853,3 @@ FAILED tests/test_instant.py::test_window_lookup_does_not_swallow_other_tasks[op
 FAILED tests/test_instant.py::test_window_focus_respects_browser_shortcut_scope
 FAILED tests/test_instant.py::test_padded_requests_match_or_fall_through_promptly
 FAILED tests/test_instant.py::test_ambiguous_window_asks_for_clarification_without_planning
-22 failed, 109 passed in 5.08s

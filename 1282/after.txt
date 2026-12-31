@@ -1,0 +1,24 @@
+fa158a3 (v0.6.0), macOS 26.6.2, Apple M3 Pro
+
+This PR, Swift (--filter FloatingMic)
+
+◇ Test run started.
+◇ Test turningOffBeforePermissionArrivesKeepsTheMicClosed() started.
+◇ Test finishingFirstLookCancelsPendingOrActiveFloatingMic(_:) started.
+◇ Test floatingMicUsesTheVisibleTopRightAndRestoresRelativePlacement() started.
+◇ Test draggingFromTheMicButtonDoesNotToggleIt() started.
+◇ Test clickingTheFloatingMicWhileDisconnectedConnectsOnceAndWaitsForReadiness(_:) started.
+◇ Test changingModeWhileHandsFreeIsArmedClosesTheMicAndReconnects() started.
+◇ Test case passing 1 argument outcome → "ready" to clickingTheFloatingMicWhileDisconnectedConnectsOnceAndWaitsForReadiness(_:) started.
+◇ Test case passing 1 argument outcome → "cancel" to clickingTheFloatingMicWhileDisconnectedConnectsOnceAndWaitsForReadiness(_:) started.
+◇ Test case passing 1 argument outcome → "change mode" to clickingTheFloatingMicWhileDisconnectedConnectsOnceAndWaitsForReadiness(_:) started.
+◇ Test case passing 1 argument started → false to finishingFirstLookCancelsPendingOrActiveFloatingMic(_:) started.
+◇ Test case passing 1 argument started → true to finishingFirstLookCancelsPendingOrActiveFloatingMic(_:) started.
+◇ Test case passing 1 argument outcome → "failed" to clickingTheFloatingMicWhileDisconnectedConnectsOnceAndWaitsForReadiness(_:) started.
+✔ Test floatingMicUsesTheVisibleTopRightAndRestoresRelativePlacement() passed after 0.001 seconds.
+✔ Test draggingFromTheMicButtonDoesNotToggleIt() passed after 0.108 seconds.
+✔ Test clickingTheFloatingMicWhileDisconnectedConnectsOnceAndWaitsForReadiness(_:) with 4 test cases passed after 0.132 seconds.
+✔ Test changingModeWhileHandsFreeIsArmedClosesTheMicAndReconnects() passed after 0.132 seconds.
+✔ Test finishingFirstLookCancelsPendingOrActiveFloatingMic(_:) with 2 test cases passed after 0.133 seconds.
+✔ Test turningOffBeforePermissionArrivesKeepsTheMicClosed() passed after 0.133 seconds.
+✔ Test run with 6 tests in 0 suites passed after 0.133 seconds.

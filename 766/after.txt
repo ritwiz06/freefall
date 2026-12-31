@@ -1,17 +1,28 @@
+fa158a3 (v0.6.0), macOS 26.6.2, Apple M3 Pro
+
+This PR, Python
+
 ............                                                             [100%]
-12 passed in 1.40s
 
-## swift test --filter FloatingMic
-✔ Test floatingMicUsesTheVisibleTopRightAndRestoresRelativePlacement() passed after 2.157 seconds.
-✔ Test finishingFirstLookCancelsPendingOrActiveFloatingMic(_:) with 2 test cases passed after 4.643 seconds.
-✔ Test clickingTheFloatingMicWhileDisconnectedConnectsOnceAndWaitsForReadiness(_:) with 4 test cases passed after 4.951 seconds.
+This PR, Swift
 
-## mic_smoke.py
-generated speech: ['chrome.wav', 'calculator.wav']
-  9.9s task: Open Google Chrome. -> active
- 13.6s brain sent: ['open "Google Chrome"'] ['dry-run']
- 14.2s task: Open Google Chrome. -> done
- 14.4s task: Open calculator. -> active
- 14.4s brain sent: ['open "calculator"'] ['dry-run']
- 14.4s task: Open calculator. -> done
-Floating button: on, two separate spoken requests completed in Dry-run, off. Audio after off created zero tasks.
+◇ Test run started.
+◇ Test turningOffBeforePermissionArrivesKeepsTheMicClosed() started.
+◇ Test draggingFromTheMicButtonDoesNotToggleIt() started.
+◇ Test finishingFirstLookCancelsPendingOrActiveFloatingMic(_:) started.
+◇ Test clickingTheFloatingMicWhileDisconnectedConnectsOnceAndWaitsForReadiness(_:) started.
+◇ Test changingModeWhileHandsFreeIsArmedClosesTheMicAndReconnects() started.
+◇ Test floatingMicUsesTheVisibleTopRightAndRestoresRelativePlacement() started.
+◇ Test case passing 1 argument outcome → "cancel" to clickingTheFloatingMicWhileDisconnectedConnectsOnceAndWaitsForReadiness(_:) started.
+◇ Test case passing 1 argument outcome → "failed" to clickingTheFloatingMicWhileDisconnectedConnectsOnceAndWaitsForReadiness(_:) started.
+◇ Test case passing 1 argument started → true to finishingFirstLookCancelsPendingOrActiveFloatingMic(_:) started.
+◇ Test case passing 1 argument started → false to finishingFirstLookCancelsPendingOrActiveFloatingMic(_:) started.
+◇ Test case passing 1 argument outcome → "ready" to clickingTheFloatingMicWhileDisconnectedConnectsOnceAndWaitsForReadiness(_:) started.
+◇ Test case passing 1 argument outcome → "change mode" to clickingTheFloatingMicWhileDisconnectedConnectsOnceAndWaitsForReadiness(_:) started.
+✔ Test draggingFromTheMicButtonDoesNotToggleIt() passed after 0.185 seconds.
+✔ Test floatingMicUsesTheVisibleTopRightAndRestoresRelativePlacement() passed after 0.193 seconds.
+✔ Test changingModeWhileHandsFreeIsArmedClosesTheMicAndReconnects() passed after 0.212 seconds.
+✔ Test finishingFirstLookCancelsPendingOrActiveFloatingMic(_:) with 2 test cases passed after 0.212 seconds.
+✔ Test clickingTheFloatingMicWhileDisconnectedConnectsOnceAndWaitsForReadiness(_:) with 4 test cases passed after 0.212 seconds.
+✔ Test turningOffBeforePermissionArrivesKeepsTheMicClosed() passed after 0.213 seconds.
+✔ Test run with 6 tests in 0 suites passed after 0.213 seconds.

@@ -1,8 +1,12 @@
+fa158a3 (v0.6.0), macOS 26.6.2, Apple M3 Pro
+
+Main's code with this PR's Python tests
+
 FFFFFFFFFFFF                                                             [100%]
 =================================== FAILURES ===================================
 _______________ test_pause_submits_each_request_until_turned_off _______________
 
-ws = <websockets.asyncio.client.ClientConnection object at 0x10a778860>
+ws = <websockets.asyncio.client.ClientConnection object at 0x10d6257c0>
 kind = 'computer.commands', fields = {}
 
     async def until(ws, kind, **fields):
@@ -11,17 +15,17 @@ kind = 'computer.commands', fields = {}
 >               event = json.loads(await ws.recv())
                                    ^^^^^^^^^^^^^^^
 
-tests/test_server.py:44: 
+tests/test_server.py:47: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
+.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
     return await self.recv_messages.get(decode)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
+.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
     frame = await self.frames.get(not self.closed)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <websockets.asyncio.messages.SimpleQueue object at 0x10a4e47a0>
+self = <websockets.asyncio.messages.SimpleQueue object at 0x10d6275c0>
 block = True
 
     async def get(self, block: bool = True) -> T:
@@ -35,7 +39,7 @@ block = True
 >               await self.get_waiter
 E               asyncio.exceptions.CancelledError
 
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: CancelledError
+.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: CancelledError
 
 The above exception was the direct cause of the following exception:
 
@@ -76,14 +80,14 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 tests/test_handsfree.py:29: in check
     cmd = (await until(ws, "computer.commands"))["cmds"][0]
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_server.py:42: in until
+tests/test_server.py:45: in until
     async with asyncio.timeout(3):
                ^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <Timeout [expired]>
 exc_type = <class 'asyncio.exceptions.CancelledError'>
-exc_val = CancelledError(), exc_tb = <traceback object at 0x10a904cc0>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x10d865240>
 
     async def __aexit__(
         self,
@@ -109,7 +113,7 @@ E               TimeoutError
 ~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py:115: TimeoutError
 _______ test_arming_handsfree_discards_early_push_to_talk_transcription ________
 
-fut = <coroutine object Event.wait at 0x10a90ef80>, timeout = 2
+fut = <coroutine object Event.wait at 0x10d857840>, timeout = 2
 
     async def wait_for(fut, timeout):
         """Wait for the single Future or coroutine to complete, with timeout.
@@ -165,7 +169,7 @@ fut = <coroutine object Event.wait at 0x10a90ef80>, timeout = 2
 ~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/tasks.py:520: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.locks.Event object at 0x10a8fb980 [set]>
+self = <asyncio.locks.Event object at 0x10d852690 [set]>
 
     async def wait(self):
         """Block until the internal flag is true.
@@ -187,7 +191,7 @@ E           asyncio.exceptions.CancelledError
 
 The above exception was the direct cause of the following exception:
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a6b5c10>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d627500>
 
     def test_arming_handsfree_discards_early_push_to_talk_transcription(monkeypatch):
         async def check():
@@ -252,7 +256,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <Timeout [expired]>
 exc_type = <class 'asyncio.exceptions.CancelledError'>
-exc_val = CancelledError(), exc_tb = <traceback object at 0x1113b9100>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x1141d8500>
 
     async def __aexit__(
         self,
@@ -278,7 +282,7 @@ E               TimeoutError
 ~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py:115: TimeoutError
 __________________ test_off_cancels_an_inflight_transcription __________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a778680>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d852480>
 
     def test_off_cancels_an_inflight_transcription(monkeypatch):
         async def check():
@@ -322,7 +326,7 @@ tests/test_handsfree.py:105: in check
     await s.receive(json.dumps({"type": "input.audio.handsfree", "data": {"on": True}}))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <freefall.server.session.Session object at 0x10a967bc0>
+self = <freefall.server.session.Session object at 0x10d625460>
 msg = '{"type": "input.audio.handsfree", "data": {"on": true}}'
 
     async def receive(self, msg):
@@ -393,7 +397,12 @@ msg = '{"type": "input.audio.handsfree", "data": {"on": true}}'
                 # were released (instant commands).
                 self.request_pointer = _point(d.get("pointer"))
                 early, self.early = self.early, None
-                self.transcription = asyncio.create_task(self.listen(bytes(self.audio), early))
+                task = asyncio.create_task(self.listen(bytes(self.audio), early))
+                if early is not None:
+                    # A listen cancelled before it took the early run leaves
+                    # nothing running behind it; after take() this does nothing.
+                    task.add_done_callback(lambda _, e=early: e.cancel())
+                self.transcription = task
                 self.audio.clear()
             case "input.text.append":
                 replay = d.get("replay", False)
@@ -414,11 +423,15 @@ msg = '{"type": "input.audio.handsfree", "data": {"on": true}}'
                     await self.heard(d["text"])
                 elif not replay and await self.answers_drive(d["text"], "text"):
                     pass  # a yes or no to the open Drive ask, not a new task
+                elif not replay and not required and (self.planning_busy() or self.stopping) and is_stop(d["text"]):
+                    if not self.stopping:
+                        await self.stop()  # typed "stop" while a task runs: as when it is said, not the next task
                 else:
                     self.request_pointer = _point(d.get("pointer"))
                     # Typed by the user, unless it is a History replay: a replayed
                     # title may be model text, so it never becomes a user task.
-                    await self.start(d["text"], user=not replay)
+                    # It may also have been spoken, so it is not marked typed.
+                    await self.start(d["text"], user=not replay, typed=not replay)
             case "client.state":
                 held = d.get("held", [])
                 if not isinstance(held, list) or not all(isinstance(k, str) for k in held):
@@ -436,10 +449,12 @@ msg = '{"type": "input.audio.handsfree", "data": {"on": true}}'
                 # The same for the front app's bundle id: a report without
                 # it (another app in front in Private mode) is unknown.
                 self.state.pop("frontmost_bundle", None)
+                self.state.pop("keys_bundle", None)
                 # And for a hold: the model reads the state as a hint, and a
                 # window that is back is not away any more.
                 self.state.pop("frames_held", None)
                 self.state.pop("frames_held_since", None)
+                self.state.pop("page_unreadable", None)  # absent: the page reads again
                 self.state.update(d)
                 self.state_t = time.monotonic()
                 front_now = (self.state.get("frontmost_app"), self.state.get("frontmost_bundle"))
@@ -448,7 +463,7 @@ msg = '{"type": "input.audio.handsfree", "data": {"on": true}}'
                 if "drive_consent" in d:
                     self.consent = self.drive_consent(d["drive_consent"])
                     if not self.consent and self.mode == "drive":
-                        await self.stop()
+                        await self.stop(reason="Drive consent was withdrawn")
                         self.mode = "dry-run"
                     elif not self.consent and getattr(self.planning, "drive_grant", None) is not None:
                         # Drive was turned off while a task ran on its Drive
@@ -470,7 +485,7 @@ msg = '{"type": "input.audio.handsfree", "data": {"on": true}}'
                 if self.drive_open is not None and d["request_id"] == self.drive_open:
                     self.resolve(self.drive_open, d["approved"] is True)
             case "computer.input.nack":
-                await self.stop()
+                await self.stop(reason=self.NACK_REASONS.get(d.get("scope"), "The app stopped the task"))
                 if d.get("scope") == "escape":
                     await self.live_stop()  # Esc twice ends the live session too
             case "routines.set":
@@ -501,10 +516,11 @@ msg = '{"type": "input.audio.handsfree", "data": {"on": true}}'
             case "ax.result":
                 self.resolve(d["query_id"], d)
             case "ax.elements":
-                # Only from a client bound to one target app: its tables hold
-                # that app's elements and nothing else (PROTOCOL.md).
-                if not self.target_app or self.local:
-                    raise ValueError("element tables need a client with a target app")
+                # From a client bound to one target app (its tables hold that
+                # app's elements and nothing else), or one on screen capture
+                # that reads the app it works in (PROTOCOL.md, takes_tables).
+                if not self.takes_tables:
+                    raise ValueError("element tables need a client with a target app or screen capture")
                 self.elements.receive(d)
             case "task.activate" | "task.dismiss" | "task.finish":
                 key = int(d["task_id"])
@@ -512,7 +528,10 @@ msg = '{"type": "input.audio.handsfree", "data": {"on": true}}'
                     raise ValueError("unknown task")
                 was_current = self.current == key
                 if was_current or (event["type"] == "task.activate" and self.planning_busy()):
-                    await self.stop()
+                    why = (
+                        "User dismissed the task" if event["type"] == "task.dismiss" else "User changed the active task"
+                    )
+                    await self.stop(reason=why)
                 if event["type"] == "task.activate":
                     # Re-activation keeps the task's origin: a model-added task stays "model".
                     await self.start(self.tasks.get(key).title, key=key, user=key in self.user_tasks)
@@ -522,7 +541,8 @@ msg = '{"type": "input.audio.handsfree", "data": {"on": true}}'
                         self.tasks.done(key)
                     self.asked.discard(key)  # the user closed it: no longer waiting
                     if event["type"] == "task.dismiss":
-                        self.stopped.add(key)
+                        if key not in self.stopped:
+                            self.record_stop(key, "User dismissed the task")
                     else:
                         self.stopped.discard(key)
                     await self.publish_tasks()
@@ -530,7 +550,7 @@ msg = '{"type": "input.audio.handsfree", "data": {"on": true}}'
 >               raise ValueError("unknown event")
 E               ValueError: unknown event
 
-src/freefall/server/session.py:1245: ValueError
+src/freefall/server/session.py:1430: ValueError
 ___ test_overlong_speech_waits_for_a_pause_before_accepting_another_command ____
 
     def test_overlong_speech_waits_for_a_pause_before_accepting_another_command():
@@ -541,7 +561,7 @@ E       TypeError: EnergyVAD.__init__() got an unexpected keyword argument 'disc
 tests/test_handsfree.py:119: TypeError
 ______________ test_a_second_phrase_waits_for_the_previous_action ______________
 
-ws = <websockets.asyncio.client.ClientConnection object at 0x10a976e70>
+ws = <websockets.asyncio.client.ClientConnection object at 0x10b862240>
 kind = 'computer.commands', fields = {}
 
     async def until(ws, kind, **fields):
@@ -550,17 +570,17 @@ kind = 'computer.commands', fields = {}
 >               event = json.loads(await ws.recv())
                                    ^^^^^^^^^^^^^^^
 
-tests/test_server.py:44: 
+tests/test_server.py:47: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
+.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
     return await self.recv_messages.get(decode)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
+.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
     frame = await self.frames.get(not self.closed)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <websockets.asyncio.messages.SimpleQueue object at 0x10a976ff0>
+self = <websockets.asyncio.messages.SimpleQueue object at 0x10b862750>
 block = True
 
     async def get(self, block: bool = True) -> T:
@@ -574,11 +594,11 @@ block = True
 >               await self.get_waiter
 E               asyncio.exceptions.CancelledError
 
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: CancelledError
+.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: CancelledError
 
 The above exception was the direct cause of the following exception:
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10ad07e00>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d625fa0>
 
     def test_a_second_phrase_waits_for_the_previous_action(monkeypatch):
         async def check():
@@ -623,14 +643,14 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 tests/test_handsfree.py:145: in check
     first = (await until(ws, "computer.commands"))["cmds"][0]
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_server.py:42: in until
+tests/test_server.py:45: in until
     async with asyncio.timeout(3):
                ^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <Timeout [expired]>
 exc_type = <class 'asyncio.exceptions.CancelledError'>
-exc_val = CancelledError(), exc_tb = <traceback object at 0x108ad0200>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x10d8e4f80>
 
     async def __aexit__(
         self,
@@ -695,7 +715,7 @@ E           TypeError: Session.listen() got an unexpected keyword argument 'hand
 tests/test_handsfree.py:163: TypeError
 _____ test_side_conversation_while_busy_stays_out_of_the_queue_and_history _____
 
-ws = <websockets.asyncio.client.ClientConnection object at 0x108b6d5e0>
+ws = <websockets.asyncio.client.ClientConnection object at 0x10b889580>
 kind = 'computer.commands', fields = {}
 
     async def until(ws, kind, **fields):
@@ -704,17 +724,17 @@ kind = 'computer.commands', fields = {}
 >               event = json.loads(await ws.recv())
                                    ^^^^^^^^^^^^^^^
 
-tests/test_server.py:44: 
+tests/test_server.py:47: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
+.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
     return await self.recv_messages.get(decode)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
+.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
     frame = await self.frames.get(not self.closed)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <websockets.asyncio.messages.SimpleQueue object at 0x108b6d8b0>
+self = <websockets.asyncio.messages.SimpleQueue object at 0x10b8897c0>
 block = True
 
     async def get(self, block: bool = True) -> T:
@@ -728,12 +748,12 @@ block = True
 >               await self.get_waiter
 E               asyncio.exceptions.CancelledError
 
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: CancelledError
+.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: CancelledError
 
 The above exception was the direct cause of the following exception:
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a7b6300>
-capsys = <_pytest.capture.CaptureFixture object at 0x108adb080>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d627b00>
+capsys = <_pytest.capture.CaptureFixture object at 0x10b7e6630>
 
     def test_side_conversation_while_busy_stays_out_of_the_queue_and_history(monkeypatch, capsys):
         async def check():
@@ -794,14 +814,14 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 tests/test_handsfree.py:200: in check
     first = (await until(ws, "computer.commands"))["cmds"][0]
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_server.py:42: in until
+tests/test_server.py:45: in until
     async with asyncio.timeout(3):
                ^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <Timeout [expired]>
 exc_type = <class 'asyncio.exceptions.CancelledError'>
-exc_val = CancelledError(), exc_tb = <traceback object at 0x10a93aec0>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x10db59a80>
 
     async def __aexit__(
         self,
@@ -887,7 +907,7 @@ E               TypeError: Session.listen() got an unexpected keyword argument '
 tests/test_handsfree.py:234: TypeError
 ______ test_spoken_stop_interrupts_an_action_with_another_phrase_waiting _______
 
-ws = <websockets.asyncio.client.ClientConnection object at 0x10a965cd0>
+ws = <websockets.asyncio.client.ClientConnection object at 0x10b8e3770>
 kind = 'computer.commands', fields = {}
 
     async def until(ws, kind, **fields):
@@ -896,17 +916,17 @@ kind = 'computer.commands', fields = {}
 >               event = json.loads(await ws.recv())
                                    ^^^^^^^^^^^^^^^
 
-tests/test_server.py:44: 
+tests/test_server.py:47: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
+.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
     return await self.recv_messages.get(decode)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
+.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
     frame = await self.frames.get(not self.closed)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <websockets.asyncio.messages.SimpleQueue object at 0x10a965a90>
+self = <websockets.asyncio.messages.SimpleQueue object at 0x10b8e1220>
 block = True
 
     async def get(self, block: bool = True) -> T:
@@ -920,11 +940,11 @@ block = True
 >               await self.get_waiter
 E               asyncio.exceptions.CancelledError
 
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: CancelledError
+.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: CancelledError
 
 The above exception was the direct cause of the following exception:
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x108b6d400>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b7e6330>
 
     def test_spoken_stop_interrupts_an_action_with_another_phrase_waiting(monkeypatch):
         async def check():
@@ -960,14 +980,14 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 tests/test_handsfree.py:257: in check
     first = (await until(ws, "computer.commands"))["cmds"][0]
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_server.py:42: in until
+tests/test_server.py:45: in until
     async with asyncio.timeout(3):
                ^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <Timeout [expired]>
 exc_type = <class 'asyncio.exceptions.CancelledError'>
-exc_val = CancelledError(), exc_tb = <traceback object at 0x1116de540>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x1141a7780>
 
     async def __aexit__(
         self,
@@ -993,7 +1013,7 @@ E               TimeoutError
 ~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/timeouts.py:115: TimeoutError
 __ test_turning_off_discards_waiting_phrases_and_preserves_the_running_action __
 
-ws = <websockets.asyncio.client.ClientConnection object at 0x10ad07f50>
+ws = <websockets.asyncio.client.ClientConnection object at 0x10b914140>
 kind = 'computer.commands', fields = {}
 
     async def until(ws, kind, **fields):
@@ -1002,17 +1022,17 @@ kind = 'computer.commands', fields = {}
 >               event = json.loads(await ws.recv())
                                    ^^^^^^^^^^^^^^^
 
-tests/test_server.py:44: 
+tests/test_server.py:47: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
+.venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:303: in recv
     return await self.recv_messages.get(decode)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
+.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:159: in get
     frame = await self.frames.get(not self.closed)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <websockets.asyncio.messages.SimpleQueue object at 0x10ad07e90>
+self = <websockets.asyncio.messages.SimpleQueue object at 0x10b914710>
 block = True
 
     async def get(self, block: bool = True) -> T:
@@ -1026,11 +1046,11 @@ block = True
 >               await self.get_waiter
 E               asyncio.exceptions.CancelledError
 
-../../../.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: CancelledError
+.venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:51: CancelledError
 
 The above exception was the direct cause of the following exception:
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x108b955e0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d627620>
 
     def test_turning_off_discards_waiting_phrases_and_preserves_the_running_action(monkeypatch):
         async def check():
@@ -1077,14 +1097,14 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 tests/test_handsfree.py:284: in check
     active = (await until(ws, "computer.commands"))["cmds"][0]
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_server.py:42: in until
+tests/test_server.py:45: in until
     async with asyncio.timeout(3):
                ^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <Timeout [expired]>
 exc_type = <class 'asyncio.exceptions.CancelledError'>
-exc_val = CancelledError(), exc_tb = <traceback object at 0x10aeed700>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x114319480>
 
     async def __aexit__(
         self,
@@ -1203,4 +1223,3 @@ FAILED tests/test_handsfree.py::test_spoken_stop_interrupts_an_action_with_anoth
 FAILED tests/test_handsfree.py::test_turning_off_discards_waiting_phrases_and_preserves_the_running_action
 FAILED tests/test_handsfree.py::test_handsfree_keeps_an_in_phrase_pause_and_finishes_after_half_a_second
 FAILED tests/test_handsfree.py::test_handsfree_failure_never_replays_a_previous_push_to_talk_recording
-12 failed in 18.48s

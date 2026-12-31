@@ -1,0 +1,10 @@
+fa158a3 (v0.6.0), macOS 26.6.2, Apple M3 Pro
+
+#766's FloatingMic.swift with this PR's tests: they do not compile
+
+app/Tests/FreefallAppTests/FloatingMicPlacementTests.swift:8:33: error: cannot call value of non-function type 'NSSize' (aka 'CGSize')
+app/Tests/FreefallAppTests/FloatingMicPlacementTests.swift:10:67: error: extra argument 'size' in call
+app/Tests/FreefallAppTests/FloatingMicPlacementTests.swift:15:70: error: extra argument 'size' in call
+app/Tests/FreefallAppTests/FloatingMicPlacementTests.swift:16:57: error: extra argument 'size' in call
+app/Tests/FreefallAppTests/FloatingMicPlacementTests.swift:17:77: error: extra argument 'size' in call
+error: fatalError

@@ -1,12 +1,31 @@
-........................................................................ [ 54%]
-...........................................................              [100%]
-131 passed in 1.89s
+fa158a3 (v0.6.0), macOS 26.6.2, Apple M3 Pro
+
+This PR, Python
+
+........................................................................ [ 30%]
+........................................................................ [ 61%]
+........................................................................ [ 92%]
+.................                                                        [100%]
+
+This PR, Swift
+
+◇ Test run started.
+◇ Suite WindowFocusTests started.
+◇ Test stopDuringFocusVerificationEndsTheWait() started.
+◇ Test applicationHintsAreSeparateFromTitleWords() started.
+◇ Test titleWordsSurviveWithoutAnAppHint() started.
+◇ Test aSingleWordAppNameCanAlsoBePartOfTheTitle() started.
+◇ Test modesThatCannotRaiseAWindowRefuseBeforeLookup() started.
+◇ Test ranksTitlesWithoutTakingFocusInDryRun() started.
+◇ Test stoppedLookupNeverRaisesItsWindow() started.
+◇ Test eachSpokenWordNeedsItsOwnWordInTheTitle() started.
+✔ Test applicationHintsAreSeparateFromTitleWords() passed after 0.001 seconds.
+✔ Test titleWordsSurviveWithoutAnAppHint() passed after 0.001 seconds.
 ✔ Test aSingleWordAppNameCanAlsoBePartOfTheTitle() passed after 0.001 seconds.
 ✔ Test stoppedLookupNeverRaisesItsWindow() passed after 0.001 seconds.
-✔ Test titleWordsSurviveWithoutAnAppHint() passed after 0.001 seconds.
-✔ Test eachSpokenWordNeedsItsOwnWordInTheTitle() passed after 0.001 seconds.
-✔ Test applicationHintsAreSeparateFromTitleWords() passed after 0.001 seconds.
-✔ Test ranksTitlesWithoutTakingFocusInDryRun() passed after 0.001 seconds.
 ✔ Test modesThatCannotRaiseAWindowRefuseBeforeLookup() passed after 0.001 seconds.
-✔ Test stopDuringFocusVerificationEndsTheWait() passed after 0.023 seconds.
-✔ Test run with 8 tests in 1 suite passed after 0.023 seconds.
+✔ Test eachSpokenWordNeedsItsOwnWordInTheTitle() passed after 0.001 seconds.
+✔ Test ranksTitlesWithoutTakingFocusInDryRun() passed after 0.001 seconds.
+✔ Test stopDuringFocusVerificationEndsTheWait() passed after 0.027 seconds.
+✔ Suite WindowFocusTests passed after 0.027 seconds.
+✔ Test run with 8 tests in 1 suite passed after 0.027 seconds.
